@@ -4,7 +4,7 @@
 
 Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evolutions, each ship has its own ultimate, and Data Shards earned in every run buy permanent unlocks. Nullstorm is plain HTML, CSS and JavaScript on a single `<canvas>`: no build step, no dependencies and no asset files. Even the soundtrack is generated live in the browser.
 
-> **Play now:** **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). It installs as an app and plays offline; see [Install and offline play](#install-and-offline-play). You can also open `index.html` locally; see [Running locally](#running-locally).
+> **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). The GitHub Pages version installs as an app and plays offline; see [Install and offline play](#install-and-offline-play). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
 
 ---
 
@@ -741,6 +741,8 @@ Nullstorm/
 ├── manifest.webmanifest  # PWA manifest (name, colours, icons)
 ├── sw.js               # service worker: offline cache, versioned
 ├── icons/              # 192/512 app icons, maskable icon, Apple touch icon
+├── docs/press/         # press kit: screenshots, gameplay GIF, store art, fonts
+├── tools/              # build-itch.sh (itch.io zip), build-itch-art.py (store art)
 ├── .nojekyll           # serve files as-is on GitHub Pages
 ├── LICENSE             # MIT
 ├── README.md
@@ -787,6 +789,8 @@ Because the scripts share global scope, a test can drive game state directly, fo
 ## Deployment
 
 The game is live on GitHub Pages, deployed from `main` at the repository root: https://cptnope.github.io/Nullstorm/. Any push to `main` redeploys it. A `.nojekyll` file tells Pages to serve the files exactly as they are, with no Jekyll build step. Any other static host works too.
+
+The itch.io build is a zip of `index.html`, `css/`, `js/`, `icons/`, `manifest.webmanifest` and `LICENSE`, made by `sh tools/build-itch.sh`. It leaves out `sw.js`, because itch.io serves each upload from its own URL and the offline cache isn't needed there. Without it, the service worker registration fails quietly. Upload settings and store art are in the [press kit](docs/press/README.md).
 
 ---
 

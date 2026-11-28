@@ -12,7 +12,9 @@ timeline
     0.5.0 : Modular codebase : Glaive, Flak, Arc : Records
     0.6.0 : Ultimates : Sector hazards : Boss second forms
     0.7.0 : Daily challenge : Seraph : Minibosses : Codex
+    0.7.1 : itch.io release : Press kit and store art : Phone landscape layout
     0.8.0 : Installable PWA and offline play : Ascension 1–10 : Null Tiers and corruptions
+    0.8.1 : 0.7.1 merged in : Offline cache refreshed
 ```
 
 ### Content by version
@@ -26,6 +28,7 @@ timeline
 | 0.5.0 | 7 | 9 | 37 | 12 | 10 | 3 | 2 | + Records |
 | 0.6.0 | 7 | 9 | 37 | 12 | 11 (+ debris) | 3 (two forms each) | 2 | + Ultimates |
 | 0.7.0 | 7 | 9 | 37 | 12 | 13 (+2 minibosses) | 4 | 3 | + Daily, codex |
+| 0.7.1 | 7 | 9 | 37 | 12 | 13 | 4 | 3 | + itch.io build, press kit |
 | **0.8.0** | **7** | **9** | **37** | **12** | **13** | **4** | **3 + endless Null Tiers** | **+ Ascension, PWA** |
 
 ```mermaid
@@ -38,10 +41,20 @@ gitGraph
     commit id: "0.6.0 ultimates+hazards"
     commit id: "0.7.0 daily+seraph" tag: "v0.7.0"
     commit id: "license + pages"
+    branch itch-release
+    commit id: "0.7.1 itch+press kit" tag: "v0.7.1"
+    checkout main
     commit id: "0.8.0 pwa+ascension+null" tag: "v0.8.0"
+    merge itch-release id: "merge 0.7.1 into 0.8.0" tag: "v0.8.1"
 ```
 
 ---
+
+## [0.8.1] - 2026-11-28
+
+### Changed
+- Merges the 0.7.1 itch.io work (press kit, store art, itch packaging, phone-landscape touch layout) with 0.8.0.
+- The offline cache version is now `0.8.1`, so installed copies pick up the new landscape layout.
 
 ## [0.8.0] - 2026-11-28
 
@@ -82,6 +95,18 @@ gitGraph
 ### Changed
 - The shard and score formulas now include Ascension and Null Tier multipliers.
 - Reset all progress also clears Ascension.
+- The itch.io zip (`tools/build-itch.sh`) now includes `icons/` and `manifest.webmanifest`. It still leaves out `sw.js`, because itch.io doesn't need the offline cache.
+- This release includes the 0.7.1 itch.io work, which was built in parallel and merged in.
+
+## [0.7.1] - 2026-11-28
+
+### Added
+- Press kit in `docs/press/`: eight screenshots (full page and playfield only), a 10-second gameplay GIF, store and website art, and the two fonts with their licences.
+- `tools/build-itch.sh` zips the game for an itch.io HTML upload, and `tools/build-itch-art.py` redraws the cover, banner, backgrounds and headers from the screenshots.
+
+### Fixed
+- On a phone held sideways, the playfield overlapped the touch buttons. The playfield now gets the full height, with FOCUS and DASH on the left and BOMB and ULT on the right.
+
 
 ## [0.7.0] - 2026-11-28
 
