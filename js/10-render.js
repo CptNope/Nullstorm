@@ -5,13 +5,14 @@ const star=(n,ri)=>Array.from({length:n*2},(_,i)=>{const a=i*Math.PI/n-Math.PI/2
 const SH={dart:[[0,1],[0.8,-0.7],[0,-0.3],[-0.8,-0.7]],wing:[[0,0.8],[1,-0.2],[0.5,-0.8],[0,-0.4],[-0.5,-0.8],[-1,-0.2]],star:star(5,0.45),hex:reg(6),dia:[[0,1.1],[0.6,0],[0,-1.1],[-0.6,0]],oct:reg(8,Math.PI/8),ship:[[0,-1.3],[0.4,-0.2],[1,0.75],[0.35,0.45],[0,0.8],[-0.35,0.45],[-1,0.75],[-0.4,-0.2]],in:star(4,0.4),
  lancer:[[0,-1.6],[0.3,-0.3],[0.75,0.9],[0,0.6],[-0.75,0.9],[-0.3,-0.3]],warden:[[0,-1],[0.6,-0.65],[1.15,0.3],[0.6,0.9],[-0.6,0.9],[-1.15,0.3],[-0.6,-0.65]],
  phantom:[[0,-1.25],[0.25,-0.1],[1.25,0.25],[0.3,0.5],[0,1],[-0.3,0.5],[-1.25,0.25],[-0.25,-0.1]],wrecker:[[-0.5,-1],[0.5,-1],[1,-0.2],[0.8,0.9],[0,0.6],[-0.8,0.9],[-1,-0.2]],
- hive:reg(6,Math.PI/2),revenant:[[0,-1.4],[0.5,-0.4],[1.1,-0.6],[0.8,0.8],[0,0.4],[-0.8,0.8],[-1.1,-0.6],[-0.5,-0.4]],layer:[[-1.25,0],[-0.6,-0.55],[0.6,-0.55],[1.25,0],[0.6,0.55],[-0.6,0.55]],pent:reg(5,Math.PI/2),tri:star(3,0.5),sq:reg(4,Math.PI/4),maw:star(7,0.55),teeth:star(7,0.75),feather:[[0,-0.3],[1,-0.95],[1.35,-0.35],[1.15,0.2],[0.6,0.5],[0,0.3]]};
+ hive:reg(6,Math.PI/2),revenant:[[0,-1.4],[0.5,-0.4],[1.1,-0.6],[0.8,0.8],[0,0.4],[-0.8,0.8],[-1.1,-0.6],[-0.5,-0.4]],layer:[[-1.25,0],[-0.6,-0.55],[0.6,-0.55],[1.25,0],[0.6,0.55],[-0.6,0.55]],pent:reg(5,Math.PI/2),tri:star(3,0.5),sq:reg(4,Math.PI/4),maw:star(7,0.55),teeth:star(7,0.75),mirror:[[-1.2,-0.32],[1.2,-0.32],[1.2,0.32],[-1.2,0.32]],oracle:[[0,-1.2],[0.55,-0.5],[0.55,0.3],[1.05,0.85],[0,0.5],[-1.05,0.85],[-0.55,0.3],[-0.55,-0.5]],feather:[[0,-0.3],[1,-0.95],[1.35,-0.35],[1.15,0.2],[0.6,0.5],[0,0.3]]};
 function drawBoss(e){const B=e.B,col=e.flash>0||e.trans>0?'#ffffff':e.col,fill='rgba(20,5,25,.85)';
  if(B.shape==='hexarch'){poly(SH.oct,e.x,e.y,e.r,e.rot,col,fill);poly(SH.star,e.x,e.y,e.r*0.7,-e.rot*1.6,col);poly(SH.hex,e.x,e.y,e.r*0.32,e.rot*3,'#ffffff');
   for(let i=0;i<4;i++){const a=e.rot*0.7+i*TAU/4;poly(SH.dia,e.x+Math.cos(a)*e.r*1.35,e.y+Math.sin(a)*e.r*1.35,9,a,col)}}
  else if(B.shape==='lattice'){poly(SH.sq,e.x,e.y,e.r*1.15,e.rot*0.25,col,fill);poly(SH.sq,e.x,e.y,e.r*0.75,-e.rot*0.5,col);
   ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.rot*0.25);ctx.strokeStyle=col;ctx.globalAlpha=0.5;ctx.lineWidth=1;ctx.beginPath();for(let i=-2;i<=2;i++){ctx.moveTo(i*14,-34);ctx.lineTo(i*14,34);ctx.moveTo(-34,i*14);ctx.lineTo(34,i*14)}ctx.stroke();ctx.restore();ctx.globalAlpha=1;
   for(let i=0;i<4;i++){const a=e.rot*0.25+Math.PI/4+i*TAU/4;poly(SH.hex,e.x+Math.cos(a)*e.r*1.15*Math.SQRT2*0.7,e.y+Math.sin(a)*e.r*1.15*Math.SQRT2*0.7,9,time*3,'#ffffff')}}
+ else if(B.shape==='orrery')drawOrrery(e,col,fill);
  else if(B.shape==='seraph'){const fl=Math.sin(time*3)*0.25;for(const s of[-1,1]){ctx.save();ctx.translate(e.x,e.y);ctx.scale(s,1);poly(SH.feather,e.r*0.35,0,e.r*1.25,-fl,col,fill);ctx.restore()}
   poly(SH.dia,e.x,e.y,e.r*0.8,0,col,fill);poly(SH.dia,e.x,e.y,e.r*0.38,0,'#ffffff');ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(e.x,e.y-e.r*1.05,e.r*0.55,e.r*0.16,0,0,TAU);ctx.stroke()}
  else{poly(SH.maw,e.x,e.y,e.r*1.15,e.rot*0.5,col,fill);poly(SH.teeth,e.x,e.y,e.r*0.62,-e.rot,col);const pr=e.r*0.3*(1+0.18*Math.sin(time*6));
@@ -47,7 +48,7 @@ function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation
    if(e.sh){ctx.strokeStyle='rgba(157,255,122,'+(0.45+0.2*Math.sin(time*8))+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(e.x,e.y,e.r+9,0,TAU);ctx.stroke()}}}
  ctx.globalCompositeOperation='lighter';
  // player bullets
- ctx.lineCap='round';const groups={};for(const b of PB){if(b.kind==='pmine'||b.kind==='glaive')continue;(groups[b.col]||(groups[b.col]=[])).push(b)}
+ ctx.lineCap='round';const groups={};for(const b of PB){if(b.kind==='pmine'||b.kind==='glaive'||b.kind==='crystal')continue;(groups[b.col]||(groups[b.col]=[])).push(b)}
  for(const col in groups){const arr=groups[col];ctx.strokeStyle=col==='prism'?`hsl(${time*400%360},100%,70%)`:col;
   for(const pass of[0,1]){ctx.lineWidth=pass?2.5:7;ctx.globalAlpha=pass?1:0.25;ctx.beginPath();for(const b of arr){const k=b.kind==='rail'?0.05:b.kind==='missile'?0.03:0.016;ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*k,b.y-b.vy*k)}ctx.stroke()}}
  ctx.globalAlpha=1;
@@ -79,7 +80,7 @@ function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation
  // fx
  ctx.lineWidth=2;for(const p of FX){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.col;ctx.beginPath();if(p.ghost){ctx.arc(p.x,p.y,8,0,TAU)}else{ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*0.04,p.y-p.vy*0.04)}ctx.stroke()}
  for(const r of RINGS){const k=1-r.t/r.max;ctx.globalAlpha=r.t/r.max;ctx.strokeStyle=r.col;ctx.lineWidth=3;ctx.beginPath();ctx.arc(r.x,r.y,r.r+(r.R-r.r)*k,0,TAU);ctx.stroke()}
- ctx.strokeStyle='#bfe8ff';for(const b of BOLTS){ctx.globalAlpha=b.t/0.2;ctx.beginPath();ctx.moveTo(b.x1,b.y1);for(let i=1;i<6;i++){const k=i/6;ctx.lineTo(b.x1+(b.x2-b.x1)*k+rnd(-10,10),b.y1+(b.y2-b.y1)*k+rnd(-10,10))}ctx.lineTo(b.x2,b.y2);ctx.stroke()}
+ contentRender();ctx.strokeStyle='#bfe8ff';for(const b of BOLTS){ctx.globalAlpha=b.t/0.2;ctx.beginPath();ctx.moveTo(b.x1,b.y1);for(let i=1;i<6;i++){const k=i/6;ctx.lineTo(b.x1+(b.x2-b.x1)*k+rnd(-10,10),b.y1+(b.y2-b.y1)*k+rnd(-10,10))}ctx.lineTo(b.x2,b.y2);ctx.stroke()}
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 13px Orbitron,sans-serif';for(const t of TXT){ctx.globalAlpha=t.t;ctx.fillStyle=t.col;ctx.fillText(t.s,t.x,t.y)}ctx.globalAlpha=1;
  ctx.setTransform(DPR,0,0,DPR,0,0);hud()}

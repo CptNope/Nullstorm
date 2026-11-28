@@ -18,6 +18,7 @@ timeline
     0.8.2 : Donate links : Sponsor button
     0.8.3 : SEO and Open Graph : Site links
     0.9.0 : Ship mastery : Trials : Assist and accessibility : Lifetime stats
+    0.10.0 : The Orrery : The Oracle and Rewind : Refractor : Blinker and Reflector
 ```
 
 ### Content by version
@@ -33,7 +34,8 @@ timeline
 | 0.7.0 | 7 | 9 | 37 | 12 | 13 (+2 minibosses) | 4 | 3 | + Daily, codex |
 | 0.7.1 | 7 | 9 | 37 | 12 | 13 | 4 | 3 | + itch.io build, press kit |
 | 0.8.0 | 7 | 9 | 37 | 12 | 13 | 4 | 3 + endless Null Tiers | + Ascension, PWA |
-| **0.9.0** | **7** | **9** | **37** | **12** | **13** | **4** | **3 + Trials** | **+ Mastery, Trials, stats** |
+| 0.9.0 | 7 | 9 | 37 | 12 | 13 | 4 | 3 + Trials | + Mastery, Trials, stats |
+| **0.10.0** | **8** | **10** | **37** | **12** | **15** | **5** | **3 + Trials** | **+ Orrery unlock** |
 
 ```mermaid
 gitGraph
@@ -56,9 +58,36 @@ gitGraph
     commit id: "0.9.0 mastery+trials+assist"
     checkout main
     merge mastery-trials tag: "v0.9.0"
+    branch oracle-orrery
+    commit id: "0.10.0 orrery+oracle+refractor"
+    checkout main
+    merge oracle-orrery tag: "v0.10.0"
 ```
 
 ---
+
+## [0.10.0] - 2026-11-28
+
+### Added
+- **The Orrery**, the fifth boss:
+  - A core shielded by 4 orbiting moons. The core takes 25% damage until every moon falls, then a "Core exposed" banner appears.
+  - New `moonfire` pattern: each moon fires an outward fan, and the exposed core adds rings.
+  - Its second form brings 4 new moons on a wider, faster orbit.
+  - Bosses now rotate through 5.
+- **The Oracle**, an 8th ship, unlocked by the new Clockwork Broken achievement (defeat the Orrery):
+  - Starts with the Refractor and Chrono Field.
+  - Ultimate **Rewind** jumps back 3 seconds: position, hull, shield and bombs return, and every bullet fired in that window vanishes. When the ultimate is ready, a dotted trail shows where Rewind will take you.
+  - Mastery paint and signature upgrade (Graze Reactor).
+- **Refractor**, a 10th weapon (epic): crystals shatter into rays that hit the nearest enemies and clear small bullets around the burst. Also added to the Daily weapon pool.
+- **New enemies:**
+  - **Blinker** (from wave 6): flashes a warning ring, then teleports beside you and bursts.
+  - **Reflector** (from wave 9): a mirror plate that bounces shots fired from below back at you. Rails, glaives, flak, crystals, beams and explosions get through.
+- Codex entries for the new enemies and the Orrery.
+- New module `js/17-content.js`.
+
+### Changed
+- The offline cache version is now `0.10.0` and includes `js/17-content.js`.
+- Enemy bullets now record when they were fired, which Rewind uses.
 
 ## [0.9.0] - 2026-11-28
 

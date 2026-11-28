@@ -27,7 +27,7 @@ function update(dt){time+=dt;waveT+=dt;P.time=(P.time||0)+dt;shake=Math.max(0,sh
  if(M.e_tesla&&no){P.teslaT-=dt;if(P.teslaT<=0){P.teslaT=0.45;for(const[x,y]of orbs){const t=nearest(x,y,230);if(t){BOLTS.push({x1:x,y1:y,x2:t.x,y2:t.y,t:0.2});hurt(t,2.5*dmgMul())}}}}
  if(no){P.orbT-=dt;if(P.orbT<=0){P.orbT=0.35;for(const[x,y]of orbs)pb(x,y-6,0,850,0.6*dmgMul(),{r:3,col:'#b8fbff',split:0,kind:'orbshot'})}}
  // player bullets
- for(const b of PB){b.life-=dt;if(b.life<=0){b.dead=1;continue}
+ for(const b of PB){b.life-=dt;if(b.life<=0){if(b.kind==='crystal')shatter(b);b.dead=1;continue}
   if(b.kind==='pmine'){const k=Math.pow(0.94,dt*60);b.vx*=k;b.vy*=k}
   if(b.kind==='glaive'){b.gt+=dt;b.spin+=dt*18;if(b.out&&b.gt>b.reach){b.out=0;b.hits=null}
    if(!b.out){const gx=P.x-b.x,gy=P.y-b.y,gd=Math.hypot(gx,gy)||1,sp=Math.min(950,Math.hypot(b.vx,b.vy)+1100*dt);b.vx=gx/gd*sp;b.vy=gy/gd*sp;if(gd<22){b.dead=1;continue}}else{const k=Math.pow(0.945,dt*60);b.vx*=k;b.vy*=k}
@@ -42,6 +42,8 @@ function update(dt){time+=dt;waveT+=dt;P.time=(P.time||0)+dt;shake=Math.max(0,sh
   if(b.y<-20){if(b.bounce>0&&b.kind!=='rail'){b.bounce--;b.vy*=-1;b.y=-20;b.life+=0.8;if(M.e_pinball)b.dmg*=1.3}else{b.dead=1;continue}}
   if(b.y>H+30){b.dead=1;continue}
   for(const e of E){if(e.dead||e.y<-e.r)continue;const ddx=e.x-b.x,ddy=e.y-b.y,rr=e.r+b.r;if(ddx*ddx+ddy*ddy>rr*rr)continue;if(b.hits&&b.hits.includes(e))continue;
+   if(e.type==='reflector'&&reflects(b)&&b.y>e.y-4){b.dead=1;reflectShot(e,b);break}
+   if(b.kind==='crystal'){shatter(b);b.dead=1;break}
    if(e.sh&&b.kind!=='rail'){b.dead=1;spark(b.x,b.y,'#9dff7a',2);break}
    hurt(e,b.dmg);if(R()<0.5)spark(b.x,b.y,b.col==='prism'?'#ffffff':b.col,1);
    if(b.kind==='missile'){explode(b.x,b.y,34,b.dmg*0.5,false);if(M.e_swarm)for(let i=0;i<3;i++)pb(b.x,b.y,R()*TAU,300,b.dmg*0.35,{kind:'micro',home:7,pierce:0,split:0,bounce:0,life:1.2,r:3,col:'#ffb35c',hits:[e]})}
@@ -84,7 +86,7 @@ function update(dt){time+=dt;waveT+=dt;P.time=(P.time||0)+dt;shake=Math.max(0,sh
   if(d<22){u.dead=1;collect(u)}else if(u.y>H+20)u.dead=1}
  // fx
  for(const p of FX){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=0.94;p.vy*=0.94;if(p.life<=0)p.dead=1}
- for(const r of RINGS){r.t-=dt;if(r.t<=0)r.dead=1}for(const b of BOLTS){b.t-=dt;if(b.t<=0)b.dead=1}for(const t of TXT){t.t-=dt;t.y-=30*dt;if(t.t<=0)t.dead=1}
+ for(const r of RINGS){r.t-=dt;if(r.t<=0)r.dead=1}for(const b of BOLTS){b.t-=dt;if(b.t<=0)b.dead=1}contentUpdate(dt);for(const t of TXT){t.t-=dt;t.y-=30*dt;if(t.t<=0)t.dead=1}
  for(const a of[PB,E,EB,G,PU,FX,RINGS,BOLTS,TXT,TRAILS,HOLES])sweep(a);
  // multiplier
  multT-=dt;if(multT<=0)mult=Math.max(1,mult-dt*1.5);

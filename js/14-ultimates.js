@@ -6,6 +6,7 @@ function ult(){if(state!=='play'||!P||P.ult<100)return;P.ult=0;const id=SHIP.id,
  if(id==='striker'||id==='warden')P.ultT=6;else if(id==='lancer')P.ultT=4;else if(id==='phantom')P.ultT=5;
  else if(id==='wrecker'){for(let i=0;i<3;i++)SHOCK.push({x:P.x,y:P.y,r:0,delay:i*0.35,hit:new Set()})}
  else if(id==='hive'){for(let i=0;i<30;i++)pb(P.x,P.y,-1.3+2.6*i/29,rnd(300,420),5*dmgMul(),{kind:'missile',home:8,pierce:0,split:0,bounce:0,life:3,r:4,col:'#ffd84a'})}
+ else if(id==='oracle')rewind();
  else if(id==='revenant'){for(const e of E){if(e.dead||e.y<-e.r)continue;hurt(e,e.maxhp*(e.boss?0.08:0.34),true);BOLTS.push({x1:P.x,y1:P.y,x2:e.x,y2:e.y,t:0.3})}if(P.hp<P.maxHp)P.hp++;RINGS.push({x:P.x,y:P.y,r:10,R:700,t:0.6,max:0.6,col:'#ff5f5f'})}}
 function ultUpdate(dt){if(P.ultT>0){P.ultT-=dt;const id=SHIP.id;
   if(id==='lancer'){const w=46,dmg=dmgMul()*90*dt;beams.push([P.x,P.y-14,0,w,1]);for(const e of E){if(e.dead||e.y>P.y)continue;if(Math.abs(e.x-P.x)<w+e.r)hurt(e,dmg,true)}for(const b of EB)if(!b.dead&&b.y<P.y&&Math.abs(b.x-P.x)<w+b.r)cancelB(b)}

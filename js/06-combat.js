@@ -1,9 +1,9 @@
 // Nullstorm · Damage, kills, bombs, dash, pickups
 // ---------- combat ----------
-function hurt(e,dmg,noCrit){if(e.dead||e.y<-e.r||e.trans>0)return;if(cr('armor'))dmg*=0.85;if(!noCrit&&M.crit&&R()<0.12*M.crit){dmg*=3;spark(e.x,e.y,'#ffe14a',3)}e.hp-=dmg;e.flash=0.06;if(e.hp<=0){e.dead=1;killQ.push(e)}}
+function hurt(e,dmg,noCrit){if(e.dead||e.y<-e.r||e.trans>0)return;if(cr('armor'))dmg*=0.85;if(e.boss&&e.B&&e.B.shape==='orrery'&&moonsAlive(e)){dmg*=0.25;if(R()<0.15)spark(e.x,e.y,'#d6ff7a',1)}if(!noCrit&&M.crit&&R()<0.12*M.crit){dmg*=3;spark(e.x,e.y,'#ffe14a',3)}e.hp-=dmg;e.flash=0.06;if(e.hp<=0){e.dead=1;killQ.push(e)}}
 function nearest(x,y,maxd){let best=null,bd=maxd*maxd;for(const e of E){if(e.dead||e.y<-10)continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;best=e}}return best}
 function onKill(e){score+=Math.round(e.score*mult*scoreMul());mult=Math.min(32,mult+0.06*(e.big?5:1));multT=2.5;kills++;
- boom(e.x,e.y,e.col,e.r);sfx.boom(e.r>30);
+ boom(e.x,e.y,e.col,e.r);sfx.boom(e.r>30);if(e.type==='moon')moonDown(e);
  const gn=e.boss?30:e.big?10:e.r>20?4:1;for(let i=0;i<gn;i++)gem(e.x+rnd(-e.r,e.r)*0.5,e.y+rnd(-e.r,e.r)*0.5,e.big?5:2);
  const dm=(1+0.4*(M.greed||0))*(e.big?5:1)*(e.type==='tank'?2:1)*(hz('famine')?0.5:1);
  ultGain(e.boss?30:e.big?6:e.haz?0.6:1.6);
@@ -18,7 +18,7 @@ function onKill(e){score+=Math.round(e.score*mult*scoreMul());mult=Math.min(32,m
  if(M.frenzy){P.frenzy=Math.min(M.e_blood?40:25,P.frenzy+1);P.frenzyT=2}
  if(e.boss)bossDown(e)}
 function chainArc(e){let src=e;const hit=new Set([e]);for(let i=0;i<M.chain*2;i++){let best=null,bd=175*175;for(const o of E){if(o.dead||hit.has(o)||o.y<0)continue;const d=(o.x-src.x)**2+(o.y-src.y)**2;if(d<bd){bd=d;best=o}}if(!best)break;hit.add(best);BOLTS.push({x1:src.x,y1:src.y,x2:best.x,y2:best.y,t:0.2});hurt(best,3*dmgMul());src=best}}
-function bossDown(e){boss=null;shake=22;sector++;P.rerolls++;P.bosses=(P.bosses||0)+1;if(!P.bossHit)ach('flawless');if(gmode==='rush'&&P.bosses>=3)ach('rush3');for(let i=0;i<6;i++)setTimeout(()=>boom(e.x+rnd(-60,60),e.y+rnd(-60,60),pick(['#ff3fa4','#ffe14a','#4ff3ff']),40),i*120);
+function bossDown(e){boss=null;for(const m of E)if(m.type==='moon')m.gone=1;if(e.B&&e.B.shape==='orrery')ach('orrery');shake=22;sector++;P.rerolls++;P.bosses=(P.bosses||0)+1;if(!P.bossHit)ach('flawless');if(gmode==='rush'&&P.bosses>=3)ach('rush3');for(let i=0;i<6;i++)setTimeout(()=>boom(e.x+rnd(-60,60),e.y+rnd(-60,60),pick(['#ff3fa4','#ffe14a','#4ff3ff']),40),i*120);
  for(const b of EB)cancelB(b);drop(e.x-30,e.y,'P');drop(e.x,e.y,'H');drop(e.x+30,e.y,'B');drop(e.x,e.y+30,pick(['OD','PR','SH']));nextBonus=1.6;text(e.x,e.y,'CORE BROKEN','#ffe14a')}
 function playerHit(){if(P.inv>0||P.bubble>0||P.dashI>0||(P.ultT>0&&SHIP.id==='phantom'))return;P.bossHit=1;
  if(P.shield>0){P.shield=0;P.shieldT=0;P.inv=1.2;clearRadius(P.x,P.y,150);RINGS.push({x:P.x,y:P.y,r:10,R:150,t:0.4,max:0.4,col:'#4ff3ff'});tone(400,0.3,'triangle',0.1,120);return}

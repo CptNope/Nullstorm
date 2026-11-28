@@ -46,12 +46,12 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 
 | Area | What's in the game |
 |---|---|
-| Ships | 7 ships, each with its own loadout and a charged ultimate. 2 of them are unlocked through achievements. |
-| Weapons | 9 weapon modes, including the beam, railgun, glaive, flak, auto-targeting lightning and a no-gun drone mode |
+| Ships | 8 ships, each with its own loadout and a charged ultimate. 3 of them are unlocked through achievements. |
+| Weapons | 10 weapon modes, including the beam, railgun, glaive, flak, auto-targeting lightning, refracting crystals and a no-gun drone mode |
 | Upgrades | 37 stackable upgrades (7 of them licensed through the Hangar), across 3 rarities |
 | Evolutions | 12 fusions that unlock when two upgrades reach the right levels |
-| Enemies | 10 regular types, 2 minibosses, 4 elite affixes and a hazard enemy |
-| Bosses | 4 bosses with 6 patterns each and a second form at half health |
+| Enemies | 12 regular types, 2 minibosses, 4 elite affixes and a hazard enemy |
+| Bosses | 5 bosses with 6 patterns each and a second form at half health. The Orrery is shielded by orbiting moons |
 | Sectors | 3 environmental hazards that stack together in later sectors |
 | Modes | Standard (endless, with Null Tiers past wave 20), Boss Rush and a seeded Daily challenge |
 | Meta | Data Shards, Ascension, 7 Hangar perks, 7 upgrade licences, 8 achievements, a codex and a records board |
@@ -237,6 +237,7 @@ The ultimate meter fills from kills (+1.6, big enemies +6, minibosses +20, bosse
 | **Wrecker** | 3 | 2 | 320 | Scattergun | Volatile Cores | — | **Shockwave**: three expanding blast rings that wipe bullets and crush enemies | Available |
 | **Hive** | 3 | 3 | 320 | Drone link | Satellite 3, Swarm Pods 2 | No main gun until you draft a weapon | **Swarm**: 30 seeker missiles at once | Reach wave 10 |
 | **Revenant** | 2 | 2 | 340 | Pulse | Phoenix Core, Leech Protocol | Deals 25% more damage | **Reap**: every enemy loses a third of its health and you repair 1 hull | Beat a boss without being hit |
+| **Oracle** | 3 | 2 | 335 | Refractor | Chrono Field | Records 3 seconds of history | **Rewind**: jump back 3 seconds. Your position, hull, shield and bombs return, and every bullet fired since then vanishes | Defeat the Orrery |
 
 ---
 
@@ -254,15 +255,16 @@ You start with your ship's weapon. Drafts offer weapon swaps; taking one replace
 | **Glaive** | Rare | spinning blades fly out and return, cutting enemies and small bullets both ways |
 | **Flak Cannon** | Rare | shells burst into shrapnel clouds mid-air |
 | **Arc Caster** | Epic | auto-targeting lightning that chains between enemies. No aiming required |
+| **Refractor** | Epic | crystals shatter into rays aimed at the nearest enemies, and clear small bullets around them |
 | **Drone link** | Hive only | No main gun; your drones and missiles do the work until you draft a weapon |
 
 How the stat upgrades apply to each weapon:
 
-| Upgrade | Pulse | Lance | Scatter | Rail | Wave | Glaive | Flak | Arc |
-|---|---|---|---|---|---|---|---|---|
-| Fan Array (spread) | +2 angled streams | +2 side beams | wider cone, +3 pellets | +2 side rails | +2 angled pairs | +2 blades | +1 shell | +1 chain jump |
-| Weapon power (P) | +1 parallel stream | wider beam | +1 pellet | damage | damage | longer reach | +2 shrapnel | +1 chain jump |
-| Pierce / Ricochet / Homing / Split | yes | no (the beam already pierces) | yes | pierce built in | yes | own behaviour | on the shrapnel | no |
+| Upgrade | Pulse | Lance | Scatter | Rail | Wave | Glaive | Flak | Arc | Refractor |
+|---|---|---|---|---|---|---|---|---|---|
+| Fan Array (spread) | +2 angled streams | +2 side beams | wider cone, +3 pellets | +2 side rails | +2 angled pairs | +2 blades | +1 shell | +1 chain jump | +1 crystal, +2 rays |
+| Weapon power (P) | +1 parallel stream | wider beam | +1 pellet | damage | damage | longer reach | +2 shrapnel | +1 chain jump | +1 ray |
+| Pierce / Ricochet / Homing / Split | yes | no (the beam already pierces) | yes | pierce built in | yes | own behaviour | on the shrapnel | no | no (rays always hit) |
 
 ---
 
@@ -397,6 +399,8 @@ HP is multiplied by the wave scaler `hpMul = (1 + 0.14·(wave−1) + 0.1·max(0,
 | **Carrier** | 95 | 36 | 1500 | 8 | Launches drones and alternates bullet flowers. |
 | **Rock** | 12 | 20 | 50 | Debris Field sectors | Debris Field hazard. Soaks up shots and hurts on contact. |
 | **Warlord** (miniboss) | 170 | 32 | 5000 | 7, 9, 12, 14… | Miniboss. Alternates wide aimed fans with heavy rings. |
+| **Blinker** | 8 | 12 | 350 | 6 | Flashes a warning ring, teleports to that spot near you, then bursts. |
+| **Reflector** | 14 | 17 | 450 | 9 | A mirror plate: shots that hit it from below bounce back at you. Hit it from the side, or use beams, rails, blades, crystals or explosions. |
 | **Reaver** (miniboss) | 130 | 22 | 5000 | 7, 9, 12, 14… | Miniboss. Locks on, then dashes at you leaving a trail of mines. |
 
 ### Elites (from wave 6)
@@ -414,7 +418,7 @@ Each spawn has a `min(25%, 6% + 1.2%·(wave−6))` chance to become an elite: go
 
 ## Bosses
 
-Bosses rotate in order: HEXARCH → LATTICE → THE MAW → SERAPH. Base HP is `520 × (1 + 0.9k) × (1 + 0.35(k−1))` for the k-th boss. Each pattern runs for 7s, and a boss unlocks `3 + k` of its first-form patterns. Below 35% HP, every boss adds an aimed white burst on top of its pattern.
+Bosses rotate in order: HEXARCH → LATTICE → THE MAW → SERAPH → ORRERY. Base HP is `520 × (1 + 0.9k) × (1 + 0.35(k−1))` for the k-th boss. Each pattern runs for 7s, and a boss unlocks `3 + k` of its first-form patterns. Below 35% HP, every boss adds an aimed white burst on top of its pattern.
 
 | Boss | Colour (form 1 → form 2) | First form patterns | Second form patterns |
 |---|---|---|---|
@@ -422,6 +426,7 @@ Bosses rotate in order: HEXARCH → LATTICE → THE MAW → SERAPH. Base HP is `
 | **LATTICE** | `#5fffb0` → `#7ab8ff` | walls, crossfire, seekers, mines, stream, gapring | walls, mines, crossfire, gapring, seekers |
 | **THE MAW** | `#ffb04a` → `#ff3b3b` | petal, gapring, summon, stream, spiral, orbs | petal, summon, spiral, gapring, stream |
 | **SERAPH** | `#7ad7ff` → `#ffe14a` | wings, rain, lances, halo, seekers, gapring | wings, halo, lances, rain, spiral |
+| **ORRERY** | `#9dff7a` → `#ffd84a` | moonfire, gapring, seekers, rain, petal, spiral | moonfire, halo, gapring, stream, spiral |
 
 ```mermaid
 stateDiagram-v2
@@ -434,6 +439,22 @@ stateDiagram-v2
     SecondForm --> Enraged: HP < 35%
     Enraged --> Destroyed: HP 0
     Destroyed --> [*]: Core broken, bonus draft, sector + 1
+```
+
+### The Orrery's moons
+
+The Orrery spawns 4 moons, each with 12% of its HP, orbiting in an ellipse and firing aimed shots. While any moon is alive, the core takes only **25% damage**. When the last moon falls, a "Core exposed" banner appears and the core takes full damage. The second form brings 4 new moons (8% HP each) on a wider, faster orbit. Defeating the Orrery unlocks the **Oracle**.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Shielded: 4 moons (12% HP each)
+    Shielded --> Exposed: last moon destroyed
+    Exposed --> Transform: core below 50% HP
+    Transform --> Shielded2: 4 new moons (8% HP), wider and faster orbit
+    Shielded2 --> Exposed2: last moon destroyed
+    Exposed2 --> Destroyed: HP 0
+    Destroyed --> [*]: Oracle unlocked
+    note right of Shielded: core takes 25% damage
 ```
 
 ### Pattern glossary
@@ -458,6 +479,7 @@ stateDiagram-v2
 | `rain` | Bullets falling across the whole screen | SERAPH |
 | `lances` | Three aimed lines of fast heavy bullets | SERAPH |
 | `halo` | A ring that slows, stops and shatters | SERAPH |
+| `moonfire` | Each moon fires a 3-way fan outward. Once the core is exposed, the core adds rotating rings | ORRERY |
 
 ---
 
@@ -620,6 +642,7 @@ Levels unlock perks for that ship. Perks are switched off in the Daily and in Tr
 | **Wrecker** | `#ff3b3b` | Fracture |
 | **Hive** | `#7ab8ff` | Swarm Pods (+1) |
 | **Revenant** | `#c56bff` | Weak Point |
+| **Oracle** | `#ffe14a` | Graze Reactor |
 
 ```mermaid
 flowchart LR
@@ -679,6 +702,7 @@ Settings:
 | **Ascendant** | Unlock Ascension 5 | +250 shards |
 | **Daily Grind** | Reach wave 10 in a Daily run | +120 shards |
 | **Trialmaster** | Clear every Trial | +400 shards |
+| **Clockwork Broken** | Defeat the Orrery | Unlocks the Oracle |
 | **Signature Move** | Reach Mastery 5 with any ship | +300 shards |
 | **Deep Run** | Reach wave 10 | Unlocks the Hive |
 | **Untouched** | Beat a boss without being hit during the fight | Unlocks the Revenant |
@@ -705,7 +729,7 @@ Settings:
 
 ## Architecture
 
-The 17 classic scripts share one global scope and load in numbered order. Every function is called at runtime, so only top-level statements depend on the order.
+The 18 classic scripts share one global scope and load in numbered order. Every function is called at runtime, so only top-level statements depend on the order.
 
 ```mermaid
 flowchart LR
@@ -734,7 +758,8 @@ flowchart LR
     end
     C15[15-main<br/>loop · PWA]
     C16[16-trials<br/>challenge runs]
-    C00 --> C01 --> C02 --> C03 --> C04 --> C05 --> C06 --> C07 --> C08 --> C09 --> C10 --> C11 --> C12 --> C13 --> C14 --> C15 --> C16
+    C17[17-content<br/>Orrery · Refractor · Oracle]
+    C00 --> C01 --> C02 --> C03 --> C04 --> C05 --> C06 --> C07 --> C08 --> C09 --> C10 --> C11 --> C12 --> C13 --> C14 --> C15 --> C16 --> C17
 ```
 
 ### Frame loop
@@ -824,7 +849,8 @@ Nullstorm/
 │   ├── 13-hazards.js   # sector hazards
 │   ├── 14-ultimates.js # ship ultimates
 │   ├── 15-main.js      # main loop, install prompt, service worker registration
-│   └── 16-trials.js    # Trials: setups, rules, completion
+│   ├── 16-trials.js    # Trials: setups, rules, completion
+│   └── 17-content.js   # Orrery moons, Refractor, Reflector, Blinker, Oracle Rewind
 ├── manifest.webmanifest  # PWA manifest (name, colours, icons)
 ├── sw.js               # service worker: offline cache, versioned
 ├── icons/              # 192/512 app icons, maskable icon, Apple touch icon
