@@ -15,6 +15,6 @@ Everything here is free to use when writing about Nullstorm. The game and these 
 
 `python3 tools/build-itch-art.py` redraws everything in `itch/` from the screenshots. `sh tools/build-itch.sh` builds the zip for the itch.io upload.
 
-**Links:** play on itch.io at https://cptnope.itch.io/nullstorm or GitHub Pages at https://cptnope.github.io/Nullstorm/; project page at https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/; source at https://github.com/CptNope/Nullstorm.
+**Links:** play on itch.io at https://cptnope.itch.io/nullstorm (donations: https://cptnope.itch.io/nullstorm/donate) or GitHub Pages at https://cptnope.github.io/Nullstorm/; project page at https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/; source at https://github.com/CptNope/Nullstorm.
 
 **itch.io upload settings:** HTML, *This file will be played in the browser*, viewport 960 × 720, *Mobile friendly* (any orientation), *Fullscreen button* on.
