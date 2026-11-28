@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Nullstorm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+ <div id="left">
+  <div id="stage">
+   <div id="screen">
+    <canvas id="cv" aria-label="Nullstorm playfield"></canvas>
+    <div class="ov on" id="ovTitle">
+     <h1>NULLSTORM</h1>
+     <p>Clear waves, draft upgrades, fuse evolutions. Earn shards for the Hangar.</p>
+     <div class="seg" id="modes"><button data-m="std">Standard</button><button data-m="rush">Boss Rush</button><button data-m="daily">Daily</button></div>
+     <div class="ships" id="ships"></div>
+     <p id="shipDesc"></p>
+     <details id="heatBox"><summary id="heatSum">Heat</summary><div class="heats" id="heats"></div></details>
+     <div class="trow"><button class="btn" id="bStart">Launch</button><button class="btn alt" id="bHangar">Hangar</button><button class="btn alt" id="bRec">Records</button><button class="btn alt" id="bCodex">Codex</button><button class="btn alt" id="bSet1">Settings</button></div>
+     <p id="tHi"></p>
+    </div>
+    <div class="ov" id="ovHangar">
+     <h2>Hangar</h2>
+     <p id="hShards"></p>
+     <div class="hgrid" id="hangar"></div>
+     <button class="btn" id="bHBack">Back</button>
+    </div>
+    <div class="ov" id="ovSet">
+     <h2>Settings</h2>
+     <div class="sets">
+      <label>Music volume<input type="range" id="sMus" min="0" max="1" step="0.05"></label>
+      <label>Sound effects volume<input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
+      <label class="tg"><input type="checkbox" id="sShake">Screen shake</label>
+      <label class="tg"><input type="checkbox" id="sFx">Full particle effects</label>
+     </div>
+     <p class="small">Gamepad: left stick or d-pad to move · A dash · B / X bomb · any trigger or bumper to focus · Y reroll · Back banish · Start pause</p>
+     <button class="btn alt" id="bReset">Reset all progress</button>
+     <button class="btn" id="bSBack">Back</button>
+    </div>
+    <div class="ov" id="ovRec">
+     <h2>Records</h2>
+     <p>Your ten best runs on this device.</p>
+     <table class="rec"><thead><tr><th>#</th><th>Score</th><th>Wave</th><th>Ship</th><th>Mode</th><th>Date</th></tr></thead><tbody id="recBody"></tbody></table>
+     <button class="btn" id="bRBack">Back</button>
+    </div>
+    <div class="ov" id="ovCodex">
+     <h2>Codex</h2>
+     <div class="seg" id="cxTabs"><button data-t="e">Enemies</button><button data-t="b">Bosses</button><button data-t="u">Upgrades</button></div>
+     <p id="cxCount"></p>
+     <div class="cx" id="cxBody"></div>
+     <button class="btn" id="bCxBack">Back</button>
+    </div>
+    <div class="ov" id="ovEvent">
+     <h2>Anomaly detected</h2>
+     <p>Something out here wants to make a deal. Take one, or fly on.</p>
+     <div id="evCards"></div>
+     <button class="btn alt" id="bEvSkip">Fly on (0)</button>
+    </div>
+    <div id="toast" role="status"></div>
+    <div class="ov" id="ovDraft">
+     <h2 id="dTitle">Wave clear</h2>
+     <p id="dSub">Choose an upgrade · 1 / 2 / 3 or click</p>
+     <div id="cards"></div>
+     <div class="drow"><button class="btn alt" id="bReroll">Reroll (R)</button><button class="btn alt" id="bSkip">Skip: repair (0)</button><button class="btn alt" id="bBanish">Banish (B)</button></div>
+    </div>
+    <div class="ov" id="ovPause">
+     <h2>Paused</h2>
+     <button class="btn" id="bResume">Resume</button>
+     <button class="btn alt" id="bSet2">Settings</button>
+     <button class="btn alt" id="bQuit">Quit to title</button>
+    </div>
+    <div class="ov" id="ovOver">
+     <h2>Ship lost</h2>
+     <p id="oStats"></p>
+     <ul class="build" id="overBuild"></ul>
+     <button class="btn" id="bRetry">Back to hangar bay</button>
+    </div>
+   </div>
+  </div>
+  <div id="touch">
+   <button id="tFocus">FOCUS</button>
+   <button id="tDash">DASH</button>
+   <button id="tBomb">BOMB</button>
+   <button id="tUlt">ULT</button>
+  </div>
+ </div>
+ <aside id="side">
+  <div class="logo">NULLSTORM<small>Vector bullet-hell · roguelite drafts</small></div>
+  <div><h3>Ship</h3><div id="stats"></div></div>
+  <div><h3>Build</h3><ul class="build" id="build"></ul></div>
+  <div><h3>Evolutions</h3><ul class="evos" id="evos"></ul></div>
+  <div><h3>Pickups</h3>
+   <div class="legend">
+    <i style="--c:#ffe14a">P</i><span>Weapon power (max 4)</span>
+    <i style="--c:#7fff9f">H</i><span>Repair one hull</span>
+    <i style="--c:#ff8a4a">B</i><span>Bomb</span>
+    <i style="--c:#ff3fa4">OD</i><span>Overdrive: 2× fire, 1.5× damage</span>
+    <i style="--c:#7ab8ff">TS</i><span>Time stop: bullets freeze</span>
+    <i style="--c:#ffffff">PR</i><span>Prism: shots seek and pierce</span>
+    <i style="--c:#c56bff">PG</i><span>Purge: all bullets become gems</span>
+    <i style="--c:#4ff3ff">SH</i><span>Bubble: brief invulnerability</span>
+   </div>
+  </div>
+  <div><h3>Controls</h3>
+   <div class="keys"><b>Move</b><span>WASD / Arrows</span><b>Focus</b><span>Shift</span><b>Bomb</b><span>X</span><b>Dash</b><span>C</span><b>Pause</b><span>P / Esc</span><b>Mute</b><span>M</span><b>Gamepad</b><span>Supported (see Settings)</span></div>
+  </div>
+ </aside>
+</div>
+<script src="js/00-core.js"></script>
+<script src="js/01-state.js"></script>
+<script src="js/02-audio.js"></script>
+<script src="js/03-upgrades.js"></script>
+<script src="js/04-spawners.js"></script>
+<script src="js/05-effects.js"></script>
+<script src="js/06-combat.js"></script>
+<script src="js/07-firing.js"></script>
+<script src="js/08-enemies.js"></script>
+<script src="js/09-update.js"></script>
+<script src="js/10-render.js"></script>
+<script src="js/11-ui.js"></script>
+<script src="js/12-input.js"></script>
+<script src="js/13-hazards.js"></script>
+<script src="js/14-ultimates.js"></script>
+<script src="js/15-main.js"></script>
+</body>
+</html>
