@@ -4,13 +4,14 @@
 
 Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evolutions, each ship has its own ultimate, and Data Shards earned in every run buy permanent unlocks. Nullstorm is plain HTML, CSS and JavaScript on a single `<canvas>`: no build step, no dependencies and no asset files. Even the soundtrack is generated live in the browser.
 
-> **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
+> **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). The GitHub Pages version installs as an app and plays offline; see [Install and offline play](#install-and-offline-play). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
 
 ---
 
 ## Contents
 
 - [Features at a glance](#features-at-a-glance)
+- [Install and offline play](#install-and-offline-play)
 - [Running locally](#running-locally)
 - [Controls](#controls)
 - [How a run works](#how-a-run-works)
@@ -25,6 +26,8 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 - [Pickups](#pickups)
 - [Anomalies](#anomalies)
 - [Meta-progression](#meta-progression)
+- [Ascension](#ascension)
+- [Null Tiers](#null-tiers)
 - [Scoring and shards](#scoring-and-shards)
 - [Architecture](#architecture)
 - [Saved data](#saved-data)
@@ -46,8 +49,11 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 | Enemies | 10 regular types, 2 minibosses, 4 elite affixes and a hazard enemy |
 | Bosses | 4 bosses with 6 patterns each and a second form at half health |
 | Sectors | 3 environmental hazards that stack together in later sectors |
-| Modes | Standard, Boss Rush and a seeded Daily challenge |
-| Meta | Data Shards, 7 Hangar perks, 7 upgrade licences, 8 achievements, a codex and a records board |
+| Modes | Standard (endless, with Null Tiers past wave 20), Boss Rush and a seeded Daily challenge |
+| Meta | Data Shards, Ascension, 7 Hangar perks, 7 upgrade licences, 8 achievements, a codex and a records board |
+| Difficulty ladder | 10 Ascension levels on top of Heat, each unlocked by surviving to wave 15 |
+| Endless | Null Tiers every 5 waves past 20, each adding one of 7 corruptions |
+| App | Installable PWA with offline play and an update notice |
 | Risk / reward | 6 heat modifiers and 9 anomaly deals |
 | Audio | Procedural synthwave that changes with the game state, plus synthesized sound effects |
 | Input | Keyboard, touch (drag to move, with on-screen buttons) and gamepad |
@@ -64,6 +70,38 @@ pie showData
 
 ---
 
+## Install and offline play
+
+Nullstorm is a Progressive Web App. On GitHub Pages:
+
+- **Desktop Chrome or Edge:** use the **Install** button on the title screen, or the install icon in the address bar.
+- **Android:** use the **Install** button, or the browser menu → *Install app*.
+- **iOS Safari:** Share → *Add to Home Screen*.
+
+After the first visit, a service worker caches every game file, so the game runs with no connection. Fonts are cached the first time they load; until then, the game falls back to system fonts.
+
+```mermaid
+sequenceDiagram
+    participant Page as index.html
+    participant SW as sw.js
+    participant Cache as Cache Storage
+    participant Net as GitHub Pages
+    Page->>SW: register (HTTPS or localhost only)
+    SW->>Net: install: fetch every asset (bypassing the HTTP cache)
+    SW->>Cache: store as nullstorm-VERSION
+    SW->>SW: skipWaiting, activate, delete old caches, claim
+    Page->>SW: later requests
+    SW->>Cache: cache-first lookup
+    alt cached
+        Cache-->>Page: response (works offline)
+    else not cached
+        SW->>Net: fetch, then store a copy
+    end
+    Note over Page,SW: When a new version takes over, the player sees a toast. The new files load on the next launch.
+```
+
+> **Releasing an update:** bump `VERSION` in `sw.js`. Otherwise installed players keep the cached build.
+
 ## Running locally
 
 The game uses classic `<script>` tags, so opening `index.html` straight from disk works. To serve it over HTTP instead:
@@ -73,7 +111,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Nothing to install. The only external request is for Google Fonts (Orbitron and Chakra Petch), and the game falls back to system fonts without it.
+Service workers need HTTPS or `localhost`, so offline mode works on `localhost` but not on `file://`. Nothing to install. The only external request is for Google Fonts (Orbitron and Chakra Petch), and the game falls back to system fonts without it.
 
 ---
 
@@ -115,6 +153,8 @@ flowchart TD
     AN -- yes --> EV[Anomaly: risk/reward deal]
     AN -- no --> B
     EV --> B
+    B -. "wave 21, 26, 31…" .-> NT[Null Tier + 1:<br/>one random corruption added]
+    NT -.-> B
     B -. hull reaches 0 .-> PH{Phoenix Core unused?}
     PH -- yes --> B
     PH -- no --> OV([Game over: shards + records])
@@ -506,10 +546,54 @@ Turn these on from the title screen. Each adds to a multiplier on both score and
 | **Famine** | Half as many drops | +20% |
 | **Blind Draft** | One fewer card per draft | +30% |
 
+## Ascension
+
+Ascension is a permanent difficulty ladder that stacks with Heat. Each level adds one modifier, and every level up to the one you pick is active. Reaching **wave 15** at your highest unlocked level unlocks the next, up to 10. Pick your level with the − / + stepper on the title screen; it appears once Ascension 1 is unlocked. The Daily ignores Ascension.
+
+| Level | Name | Adds | Score and shard multiplier |
+|---|---|---|---|
+| 1 | **Hardened** | Enemies have 15% more HP | ×1.15 |
+| 2 | **Scarcity** | Start with 1 fewer reroll | ×1.30 |
+| 3 | **Early Elites** | Elites appear from wave 3, and more often | ×1.45 |
+| 4 | **Fury** | Bosses fire 15% faster | ×1.60 |
+| 5 | **Thin Margins** | Hull repair drops are halved | ×1.75 |
+| 6 | **Hunted** | Minibosses appear from wave 4 | ×1.90 |
+| 7 | **Fragile** | Start with 1 less hull (minimum 1) | ×2.05 |
+| 8 | **Velocity** | Enemy bullets 10% faster | ×2.20 |
+| 9 | **Attrition** | 1 fewer bomb and shields recharge 50% slower | ×2.35 |
+| 10 | **Null Heart** | Bosses arrive already in their second form | ×2.50 |
+
+```mermaid
+flowchart LR
+    A0([Ascension 0]) -->|reach wave 15| A1[Ascension 1 unlocked]
+    A1 -->|select it and reach wave 15| A2[Ascension 2]
+    A2 --> DOTS[…]
+    DOTS --> A10([Ascension 10: Null Heart])
+    A1 -. "the − / + stepper picks any unlocked level" .-> SEL{{Active level L}}
+    SEL --> MODS[Modifiers 1…L all apply]
+    SEL --> MUL["Score × shards × (1 + 0.15·L)"]
+```
+
+## Null Tiers
+
+Standard mode is endless. From **wave 21**, every 5 waves raise the Null Tier by 1 (21–25 is Tier 1, 26–30 is Tier 2, and so on). Each new tier adds one corruption at random, without repeats, until all 7 are active. Each tier also adds +25% to score and shards. The HUD shows `WAVE n · NULL t`, and the build list shows your active corruptions.
+
+| Corruption | Effect |
+|---|---|
+| **Swarm Surge** | Waves spawn 25% more enemies |
+| **Rebound** | Enemy bullets bounce off the side walls once |
+| **Death Throes** | Every enemy fires a small ring when destroyed |
+| **Plating** | All enemies take 15% less damage |
+| **Overclocked Foes** | Enemies fire 15% faster |
+| **Elite Tide** | Every enemy has a 50% chance to be an elite |
+| **Entropy** | Your ultimate charges 30% slower |
+
 ### Achievements
 
 | Achievement | Requirement | Reward |
 |---|---|---|
+| **Null Walker** | Reach Null Tier 3 (wave 31) | +300 shards |
+| **Ascendant** | Unlock Ascension 5 | +250 shards |
 | **Daily Grind** | Reach wave 10 in a Daily run | +120 shards |
 | **Deep Run** | Reach wave 10 | Unlocks the Hive |
 | **Untouched** | Beat a boss without being hit during the fight | Unlocks the Revenant |
@@ -529,7 +613,8 @@ Turn these on from the title screen. Each adds to a multiplier on both score and
 | Multiplier | +0.06 per kill (+0.3 for big ones), max ×32. It starts decaying after 2.5s without a kill and resets when you're hit |
 | Graze | +20 × multiplier, plus ultimate charge (and Overdrive charge with Graze Reactor) |
 | Gems | 10 × value × wave × max(1, multiplier/2) |
-| Shards per run | `round((10 + score/2000 + 5·wave + 25·bosses) × heat × (Rush 1.2 / Daily 1.5))` |
+| Shards per run | `round((10 + score/2000 + 5·wave + 25·bosses) × heat × ascension × (1 + 0.25·null tier) × (Rush 1.2 / Daily 1.5))` |
+| Score multipliers | Greed (1.5ⁿ) × heat × ascension (1 + 0.15·L) × null tier (1 + 0.25·t) |
 
 ---
 
@@ -653,6 +738,13 @@ Nullstorm/
 │   ├── 13-hazards.js   # sector hazards
 │   ├── 14-ultimates.js # ship ultimates
 │   └── 15-main.js      # main loop
+├── manifest.webmanifest  # PWA manifest (name, colours, icons)
+├── sw.js               # service worker: offline cache, versioned
+├── icons/              # 192/512 app icons, maskable icon, Apple touch icon
+├── docs/press/         # press kit: screenshots, gameplay GIF, store art, fonts
+├── tools/              # build-itch.sh (itch.io zip), build-itch-art.py (store art)
+├── .nojekyll           # serve files as-is on GitHub Pages
+├── LICENSE             # MIT
 ├── README.md
 └── CHANGELOG.md
 ```
@@ -665,8 +757,9 @@ Everything is saved in `localStorage` on the player's device. Nothing is sent an
 
 | Key | Contents |
 |---|---|
-| `ns_meta` | Shards, perk levels, licences, achievements, codex discoveries |
-| `ns_runs` | Top 10 runs (score, wave, ship, mode, heat, date) |
+| `ns_meta` | Shards, perk levels, licences, achievements, codex discoveries, highest unlocked Ascension |
+| `ns_asc` | Selected Ascension level |
+| `ns_runs` | Top 10 runs (score, wave, ship, mode, heat, ascension, date) |
 | `ns_best` | Best wave per ship |
 | `ns_hi` | All-time high score |
 | `ns_daily` | Today's Daily key, best score and number of tries |
@@ -697,7 +790,7 @@ Because the scripts share global scope, a test can drive game state directly, fo
 
 The game is live on GitHub Pages, deployed from `main` at the repository root: https://cptnope.github.io/Nullstorm/. Any push to `main` redeploys it. A `.nojekyll` file tells Pages to serve the files exactly as they are, with no Jekyll build step. Any other static host works too.
 
-The itch.io build is a zip of `index.html`, `css/`, `js/` and `LICENSE`, made by `sh tools/build-itch.sh`. Upload settings and store art are in the [press kit](docs/press/README.md).
+The itch.io build is a zip of `index.html`, `css/`, `js/`, `icons/`, `manifest.webmanifest` and `LICENSE`, made by `sh tools/build-itch.sh`. It leaves out `sw.js`, because itch.io serves each upload from its own URL and the offline cache isn't needed there. Without it, the service worker registration fails quietly. Upload settings and store art are in the [press kit](docs/press/README.md).
 
 ---
 

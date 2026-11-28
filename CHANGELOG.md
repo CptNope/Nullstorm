@@ -12,6 +12,8 @@ timeline
     0.5.0 : Modular codebase : Glaive, Flak, Arc : Records
     0.6.0 : Ultimates : Sector hazards : Boss second forms
     0.7.0 : Daily challenge : Seraph : Minibosses : Codex
+    0.7.1 : itch.io release : Press kit and store art : Phone landscape layout
+    0.8.0 : Installable PWA and offline play : Ascension 1–10 : Null Tiers and corruptions
 ```
 
 ### Content by version
@@ -24,7 +26,9 @@ timeline
 | 0.4.0 | 7 | 6 | 37 | 12 | 10 (+4 elite affixes) | 3 | 2 | + Anomalies, settings |
 | 0.5.0 | 7 | 9 | 37 | 12 | 10 | 3 | 2 | + Records |
 | 0.6.0 | 7 | 9 | 37 | 12 | 11 (+ debris) | 3 (two forms each) | 2 | + Ultimates |
-| **0.7.0** | **7** | **9** | **37** | **12** | **13** (+2 minibosses) | **4** | **3** | **+ Daily, codex** |
+| 0.7.0 | 7 | 9 | 37 | 12 | 13 (+2 minibosses) | 4 | 3 | + Daily, codex |
+| 0.7.1 | 7 | 9 | 37 | 12 | 13 | 4 | 3 | + itch.io build, press kit |
+| **0.8.0** | **7** | **9** | **37** | **12** | **13** | **4** | **3 + endless Null Tiers** | **+ Ascension, PWA** |
 
 ```mermaid
 gitGraph
@@ -35,9 +39,57 @@ gitGraph
     commit id: "0.5.0 modular split"
     commit id: "0.6.0 ultimates+hazards"
     commit id: "0.7.0 daily+seraph" tag: "v0.7.0"
+    commit id: "license + pages"
+    branch itch-release
+    commit id: "0.7.1 itch+press kit" tag: "v0.7.1"
+    checkout main
+    commit id: "0.8.0 pwa+ascension+null" tag: "v0.8.0"
+    merge itch-release id: "merge 0.7.1 into 0.8.0"
 ```
 
 ---
+
+## [0.8.0] - 2026-11-28
+
+### Added
+- **Installable app with offline play:**
+  - `manifest.webmanifest`, app icons (192, 512, maskable, Apple touch) and theme colours.
+  - A versioned service worker (`sw.js`) that precaches every asset (bypassing the HTTP cache) and serves them cache-first. It keeps a separate cache for Google Fonts.
+  - An **Install** button on the title screen when the browser offers installation, and a toast when an update takes over.
+  - Registration only runs on HTTPS or localhost, so sandboxed previews skip it.
+- **Ascension 1–10:** a cumulative difficulty ladder above Heat. Each level adds one modifier:
+  - Hardened
+  - Scarcity
+  - Early Elites
+  - Fury
+  - Thin Margins
+  - Hunted
+  - Fragile
+  - Velocity
+  - Attrition
+  - Null Heart (bosses arrive in their second form)
+  
+  Reaching wave 15 at your highest level unlocks the next. Each level adds +15% score and shards. The title screen has a − / + stepper, and the records board shows each run's level.
+- **Null Tiers:** endless escalation from wave 21, one tier every 5 waves. Each tier adds a random corruption, without repeats, and +25% score and shards. The 7 corruptions:
+  - Swarm Surge
+  - Rebound
+  - Death Throes
+  - Plating
+  - Overclocked Foes
+  - Elite Tide
+  - Entropy
+  
+  Each new tier shows a banner, the HUD shows the tier, and the build list shows active corruptions.
+- **Achievements:**
+  - Null Walker: reach Null Tier 3 (+300 shards).
+  - Ascendant: unlock Ascension 5 (+250 shards).
+- README sections for installing, Ascension and Null Tiers, including a service-worker lifecycle diagram and an Ascension unlock flow.
+
+### Changed
+- The shard and score formulas now include Ascension and Null Tier multipliers.
+- Reset all progress also clears Ascension.
+- The itch.io zip (`tools/build-itch.sh`) now includes `icons/` and `manifest.webmanifest`. It still leaves out `sw.js`, because itch.io doesn't need the offline cache.
+- This release includes the 0.7.1 itch.io work, which was built in parallel and merged in.
 
 ## [0.7.1] - 2026-11-28
 
@@ -47,6 +99,7 @@ gitGraph
 
 ### Fixed
 - On a phone held sideways, the playfield overlapped the touch buttons. The playfield now gets the full height, with FOCUS and DASH on the left and BOMB and ULT on the right.
+
 
 ## [0.7.0] - 2026-11-28
 

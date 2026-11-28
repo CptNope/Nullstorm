@@ -25,7 +25,7 @@ function updBoss(e,dt){e.rot+=dt*(e.p2?1.6:0.8);if(e.y<e.ty){e.y+=90*dt;return}
  if(e.trans>0){e.trans-=dt;e.rot+=dt*6;if(R()<0.5)spark(e.x+rnd(-40,40),e.y+rnd(-40,40),'#ffffff',1);return}
  e.x=W/2+Math.sin(e.t*(e.p2?0.6:0.45))*(e.p2?160:130);
  e.patT+=dt;const pats=e.p2?e.B.pats2:e.B.pats,avail=e.p2?pats.length:Math.min(pats.length,3+e.k);if(e.patT>(e.p2?5.5:7)){e.patT=0;e.pat=(e.pat+1)%avail;e.fc=0.9}
- e.fc-=dt*FIRE*(e.p2?1.2:1);if(e.fc<=0)firePat(e,pats[e.pat]);
+ e.fc-=dt*FIRE*(e.p2?1.2:1)*(ax(4)?1.15:1);if(e.fc<=0)firePat(e,pats[e.pat]);
  if(e.hp<e.maxhp*0.35){e.fc2=(e.fc2||0)-dt;if(e.fc2<=0){e.fc2=0.75;const a=aim(e.x,e.y);for(let i=-3;i<=3;i++)eb(e.x,e.y,a+i*0.14,220,{col:'#ffffff',r:4})}}}
 function updEnemy(e,dt){e.t+=dt;e.flash-=dt;if(e.elite==='regen'&&e.hp<e.maxhp)e.hp=Math.min(e.maxhp,e.hp+e.maxhp*0.06*dt);let T=e.type;if(e.stun>0){e.stun-=dt;T='_'}
  if(T==='drone'){e.y+=e.vy*dt;e.x+=Math.sin(e.t*2.2+e.seed)*70*dt;e.ft-=dt*FIRE;if(e.ft<=0&&e.y>20&&e.y<H*0.7){e.ft=rnd(1.4,2.4);const a=aim(e.x,e.y);if(wave>=4)for(let i=-1;i<=1;i++)eb(e.x,e.y,a+i*0.2,190);else eb(e.x,e.y,a,190)}if(e.y>H+40)e.gone=1}

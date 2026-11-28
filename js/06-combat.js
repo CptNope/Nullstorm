@@ -1,15 +1,16 @@
 // Nullstorm · Damage, kills, bombs, dash, pickups
 // ---------- combat ----------
-function hurt(e,dmg,noCrit){if(e.dead||e.y<-e.r||e.trans>0)return;if(!noCrit&&M.crit&&R()<0.12*M.crit){dmg*=3;spark(e.x,e.y,'#ffe14a',3)}e.hp-=dmg;e.flash=0.06;if(e.hp<=0){e.dead=1;killQ.push(e)}}
+function hurt(e,dmg,noCrit){if(e.dead||e.y<-e.r||e.trans>0)return;if(cr('armor'))dmg*=0.85;if(!noCrit&&M.crit&&R()<0.12*M.crit){dmg*=3;spark(e.x,e.y,'#ffe14a',3)}e.hp-=dmg;e.flash=0.06;if(e.hp<=0){e.dead=1;killQ.push(e)}}
 function nearest(x,y,maxd){let best=null,bd=maxd*maxd;for(const e of E){if(e.dead||e.y<-10)continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;best=e}}return best}
 function onKill(e){score+=Math.round(e.score*mult*scoreMul());mult=Math.min(32,mult+0.06*(e.big?5:1));multT=2.5;kills++;
  boom(e.x,e.y,e.col,e.r);sfx.boom(e.r>30);
  const gn=e.boss?30:e.big?10:e.r>20?4:1;for(let i=0;i<gn;i++)gem(e.x+rnd(-e.r,e.r)*0.5,e.y+rnd(-e.r,e.r)*0.5,e.big?5:2);
  const dm=(1+0.4*(M.greed||0))*(e.big?5:1)*(e.type==='tank'?2:1)*(hz('famine')?0.5:1);
  ultGain(e.boss?30:e.big?6:e.haz?0.6:1.6);
- if(!e.boss&&!e.haz){if(R()<0.045*dm)drop(e.x,e.y,'P');else if(R()<0.016*dm)drop(e.x,e.y,'H');else if(R()<0.02*dm)drop(e.x,e.y,'B');else if(R()<0.028*dm)drop(e.x,e.y,pick(['OD','TS','PR','PG','SH']))}
+ if(!e.boss&&!e.haz){if(R()<0.045*dm)drop(e.x,e.y,'P');else if(R()<0.016*dm*(ax(5)?0.5:1))drop(e.x,e.y,'H');else if(R()<0.02*dm)drop(e.x,e.y,'B');else if(R()<0.028*dm)drop(e.x,e.y,pick(['OD','TS','PR','PG','SH']))}
  if(ET[e.type]&&ET[e.type].mini){drop(e.x-20,e.y,'P');drop(e.x+20,e.y,pick(['OD','TS','PR','SH','B']));ultGain(20)}
  if(e.elite){drop(e.x,e.y,R()<0.5?'P':pick(['OD','TS','PR','PG','SH','B']));if(e.elite==='vengeful')for(let i=0;i<18;i++)eb(e.x,e.y,i*TAU/18,120,{col:'#ffe14a',r:5})}
+ if(cr('spite')&&!e.boss&&!e.haz)for(let i=0;i<8;i++)eb(e.x,e.y,i*TAU/8+R(),110,{col:'#ff3fa4',r:4});
  if(e.type==='splitter')for(let i=0;i<3;i++)spawn('shard',e.x,e.y,{a:i*TAU/3+R(),ft:0});
  if(M.chain)chainArc(e);
  if(M.volatile)explode(e.x,e.y,45+22*M.volatile,(2.5+1.5*M.volatile)*dmgMul(),true);

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Nullstorm</title>
+<meta name="description" content="A vector-graphics bullet-hell shmup with roguelite upgrade drafts.">
+<meta name="theme-color" content="#05040f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -20,8 +28,9 @@
      <div class="seg" id="modes"><button data-m="std">Standard</button><button data-m="rush">Boss Rush</button><button data-m="daily">Daily</button></div>
      <div class="ships" id="ships"></div>
      <p id="shipDesc"></p>
+     <div class="ascrow" id="ascRow"><button class="btn alt" id="ascDn" aria-label="Lower ascension">−</button><div><b id="ascTxt"></b><small id="ascDesc"></small></div><button class="btn alt" id="ascUp" aria-label="Raise ascension">+</button></div>
      <details id="heatBox"><summary id="heatSum">Heat</summary><div class="heats" id="heats"></div></details>
-     <div class="trow"><button class="btn" id="bStart">Launch</button><button class="btn alt" id="bHangar">Hangar</button><button class="btn alt" id="bRec">Records</button><button class="btn alt" id="bCodex">Codex</button><button class="btn alt" id="bSet1">Settings</button></div>
+     <div class="trow"><button class="btn" id="bStart">Launch</button><button class="btn alt" id="bHangar">Hangar</button><button class="btn alt" id="bRec">Records</button><button class="btn alt" id="bCodex">Codex</button><button class="btn alt" id="bSet1">Settings</button><button class="btn alt" id="bInstall" hidden>Install</button></div>
      <p id="tHi"></p>
     </div>
     <div class="ov" id="ovHangar">
