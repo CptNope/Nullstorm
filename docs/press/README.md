@@ -6,7 +6,7 @@ Everything here is free to use when writing about Nullstorm. The game and these 
 |---|---|---|
 | [`screenshots/`](screenshots/) | 1100×780 | Full page: playfield and build panel. Title, two waves, the Seraph's second form, The Maw, a draft, the Hangar and the Codex |
 | [`screenshots/playfield/`](screenshots/playfield/) | 516×764 | The same eight shots, playfield only |
-| [`nullstorm-gameplay.gif`](nullstorm-gameplay.gif) | 300×444 | 10 seconds: a busy wave, the Lattice, and a boss second form |
+| [`nullstorm-gameplay.gif`](nullstorm-gameplay.gif) | 300×444 | 9 seconds: a busy wave, the Lattice, and a boss second form |
 | [`itch/cover.png`](itch/cover.png) | 630×500 (and `@2x`) | Store cover |
 | [`itch/banner.png`](itch/banner.png) | 960×230 | Wordmark on transparent |
 | [`itch/site-hero.png`](itch/site-hero.png) | 1200×450 | Wide header for web pages |
