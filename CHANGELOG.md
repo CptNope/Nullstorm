@@ -52,6 +52,8 @@ gitGraph
 - **Codex** with Enemies, Bosses and Upgrades tabs. Entries are revealed when an enemy spawns, a boss appears or an upgrade is offered in a draft. Undiscovered entries show as `???`. Icons are inline SVG built from the game's own shapes.
 - **Daily Grind** achievement: reach wave 10 in a Daily run (+120 shards).
 - `mulberry32` and `withRng()` helpers in core, so specific systems can be seeded without touching combat randomness.
+- MIT license.
+- GitHub Pages deployment from `main`, with `.nojekyll` so the files are served as-is.
 
 ### Changed
 - The boss rotation now covers 4 bosses: Hexarch → Lattice → The Maw → Seraph.

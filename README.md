@@ -4,7 +4,7 @@
 
 Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evolutions, each ship has its own ultimate, and Data Shards earned in every run buy permanent unlocks. Nullstorm is plain HTML, CSS and JavaScript on a single `<canvas>`: no build step, no dependencies and no asset files. Even the soundtrack is generated live in the browser.
 
-> **Play:** open `index.html`, or serve the folder (see [Running locally](#running-locally)). With GitHub Pages turned on, the game is served at `https://cptnope.github.io/Nullstorm/`.
+> **Play now:** **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). You can also open `index.html` locally; see [Running locally](#running-locally).
 
 ---
 
@@ -30,6 +30,7 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 - [Saved data](#saved-data)
 - [Testing](#testing)
 - [Deployment](#deployment)
+- [License](#license)
 - [Changelog](CHANGELOG.md)
 
 ---
@@ -694,9 +695,13 @@ Because the scripts share global scope, a test can drive game state directly, fo
 
 ## Deployment
 
-Static hosting is enough. For GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root**.
+The game is live on GitHub Pages, deployed from `main` at the repository root: https://cptnope.github.io/Nullstorm/. Any push to `main` redeploys it. A `.nojekyll` file tells Pages to serve the files exactly as they are, with no Jekyll build step. Any other static host works too.
 
 ---
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright © 2026 Jeremy Anderson.
 
 ## Credits
 
