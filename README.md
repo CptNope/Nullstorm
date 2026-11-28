@@ -4,7 +4,7 @@
 
 Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evolutions, each ship has its own ultimate, and Data Shards earned in every run buy permanent unlocks. Nullstorm is plain HTML, CSS and JavaScript on a single `<canvas>`: no build step, no dependencies and no asset files. Even the soundtrack is generated live in the browser.
 
-> **Play now:** **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). You can also open `index.html` locally; see [Running locally](#running-locally).
+> **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
 
 ---
 
@@ -696,6 +696,8 @@ Because the scripts share global scope, a test can drive game state directly, fo
 ## Deployment
 
 The game is live on GitHub Pages, deployed from `main` at the repository root: https://cptnope.github.io/Nullstorm/. Any push to `main` redeploys it. A `.nojekyll` file tells Pages to serve the files exactly as they are, with no Jekyll build step. Any other static host works too.
+
+The itch.io build is a zip of `index.html`, `css/`, `js/` and `LICENSE`, made by `sh tools/build-itch.sh`. Upload settings and store art are in the [press kit](docs/press/README.md).
 
 ---
 

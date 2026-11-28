@@ -32,6 +32,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 #touch button{flex:1;max-width:140px;min-height:52px;font:700 14px Orbitron,sans-serif;color:var(--ink);background:#120d2e;border:1px solid var(--line);border-radius:6px;touch-action:none}
 #touch button.on{background:#24185a;border-color:var(--cy)}
 @media (pointer:coarse){#touch{display:flex}}
+/* Phones held sideways: the playfield gets the full height and the touch buttons sit in the empty space either side of it (FOCUS and DASH left, BOMB and ULT right) */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){#touch{position:fixed;inset:0;display:grid;grid-template-columns:minmax(96px,150px) 1fr minmax(96px,150px);grid-template-rows:1fr auto auto;gap:10px;padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none;z-index:4}#touch button{max-width:none;pointer-events:auto}#tFocus{grid-area:2/1}#tDash{grid-area:3/1}#tBomb{grid-area:2/3}#tUlt{grid-area:3/3}}
 #side{border-left:1px solid var(--line);background:var(--panel);padding:22px 20px;overflow:auto;display:flex;flex-direction:column;gap:18px}
 #side h3{font:700 13px Orbitron,sans-serif;color:var(--dim);margin:0 0 8px}
 .logo{font:900 26px/1 Orbitron,sans-serif;color:#fff;text-shadow:0 0 10px var(--cy)}

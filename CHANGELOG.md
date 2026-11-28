@@ -39,6 +39,15 @@ gitGraph
 
 ---
 
+## [0.7.1] - 2026-11-28
+
+### Added
+- Press kit in `docs/press/`: eight screenshots (full page and playfield only), a 10-second gameplay GIF, store and website art, and the two fonts with their licences.
+- `tools/build-itch.sh` zips the game for an itch.io HTML upload, and `tools/build-itch-art.py` redraws the cover, banner, backgrounds and headers from the screenshots.
+
+### Fixed
+- On a phone held sideways, the playfield overlapped the touch buttons. The playfield now gets the full height, with FOCUS and DASH on the left and BOMB and ULT on the right.
+
 ## [0.7.0] - 2026-11-28
 
 ### Added
