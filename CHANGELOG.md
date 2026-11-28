@@ -15,6 +15,9 @@ timeline
     0.7.1 : itch.io release : Press kit and store art : Phone landscape layout
     0.8.0 : Installable PWA and offline play : Ascension 1–10 : Null Tiers and corruptions
     0.8.1 : 0.7.1 merged in : Offline cache refreshed
+    0.8.2 : Donate links : Sponsor button
+    0.8.3 : SEO and Open Graph : Site links
+    0.9.0 : Ship mastery : Trials : Assist and accessibility : Lifetime stats
 ```
 
 ### Content by version
@@ -29,7 +32,8 @@ timeline
 | 0.6.0 | 7 | 9 | 37 | 12 | 11 (+ debris) | 3 (two forms each) | 2 | + Ultimates |
 | 0.7.0 | 7 | 9 | 37 | 12 | 13 (+2 minibosses) | 4 | 3 | + Daily, codex |
 | 0.7.1 | 7 | 9 | 37 | 12 | 13 | 4 | 3 | + itch.io build, press kit |
-| **0.8.0** | **7** | **9** | **37** | **12** | **13** | **4** | **3 + endless Null Tiers** | **+ Ascension, PWA** |
+| 0.8.0 | 7 | 9 | 37 | 12 | 13 | 4 | 3 + endless Null Tiers | + Ascension, PWA |
+| **0.9.0** | **7** | **9** | **37** | **12** | **13** | **4** | **3 + Trials** | **+ Mastery, Trials, stats** |
 
 ```mermaid
 gitGraph
@@ -46,9 +50,51 @@ gitGraph
     checkout main
     commit id: "0.8.0 pwa+ascension+null" tag: "v0.8.0"
     merge itch-release id: "merge 0.7.1 into 0.8.0" tag: "v0.8.1"
+    commit id: "0.8.2 donate links" tag: "v0.8.2"
+    commit id: "0.8.3 seo" tag: "v0.8.3"
+    branch mastery-trials
+    commit id: "0.9.0 mastery+trials+assist"
+    checkout main
+    merge mastery-trials tag: "v0.9.0"
 ```
 
 ---
+
+## [0.9.0] - 2026-11-28
+
+### Added
+- **Ship mastery:** each ship earns XP every run (`10·wave + 40·bosses + kills/10`, +10% per Ascension level) and gains 5 levels:
+  1. Mastery paint (an alternate colour, switched on the title screen)
+  2. +1 starting reroll
+  3. +1 starting weapon power
+  4. Ultimate starts half charged and charges 15% faster
+  5. A signature starting upgrade for each ship
+  
+  Perks are off in the Daily and in Trials. Ship cards show the mastery level, and the game-over screen shows XP gained and level-ups.
+- **Trials:** 7 hand-made challenge runs in a new `js/16-trials.js`:
+  - Glass Act
+  - Hands Off
+  - Gauntlet
+  - Bullet Ballet
+  - One Shot
+  - Null Dive
+  - No Choices
+  
+  Each fixes the ship, mode, weapon, heat and rules, and pays a one-time reward of 150–250 shards. Locked ships can be flown in their Trial.
+- **Assist and accessibility settings:**
+  - Game speed: 100%, 85% or 70%, with reduced shards and an "Assist" tag in Records.
+  - High-contrast bullets.
+  - Always-visible hitbox.
+- **Lifetime stats** on the Records screen: runs, kills, grazes, bosses, waves, best wave, shards earned, time played and Trials cleared.
+- **Achievements:**
+  - Trialmaster: clear every Trial (+400 shards).
+  - Signature Move: reach Mastery 5 (+300 shards).
+
+### Changed
+- The game-over screen says "Trial failed" or "Trial complete" for Trials.
+- The records board marks Trial and Assist runs.
+- Reset all progress also clears mastery, paints, Trials and lifetime stats.
+- The offline cache version is now `0.9.0` and includes `js/16-trials.js`.
 
 ## [0.8.3] - 2026-11-28
 

@@ -64,7 +64,7 @@ const EVO=[
 for(const e of EVO)UP.push({id:e.id,n:e.n,max:1,r:3,evo:1,need:e.need,d:()=>e.d});
 const byId={};for(const u of UP)byId[u.id]=u;
 const MODEN={drone:'Drone link',pulse:'Pulse',laser:'Lance Beam',scatter:'Scattergun',rail:'Railgun',wave:'Wave Motion',glaive:'Glaive',flak:'Flak Cannon',arc:'Arc Caster'};
-function eligible(){return UP.filter(u=>{const l=M[u.id]||0;if(BAN.has(u.id)||(u.lic&&!meta.lic[u.id]))return false;if(u.evo)return !l&&Object.entries(u.need).every(([k,v])=>(M[k]||0)>=v);if(u.mode)return mode!==u.mode&&!(u.mode==='pulse'&&wave<6);if(l>=u.max)return false;if(u.req&&!M[u.req])return false;if(u.ex&&M[u.ex])return false;return true})}
+function eligible(){return UP.filter(u=>{const l=M[u.id]||0;if(u.mode&&TRIAL&&TRIAL.rules&&TRIAL.rules.noWeapons)return false;if(BAN.has(u.id)||(u.lic&&!meta.lic[u.id]))return false;if(u.evo)return !l&&Object.entries(u.need).every(([k,v])=>(M[k]||0)>=v);if(u.mode)return mode!==u.mode&&!(u.mode==='pulse'&&wave<6);if(l>=u.max)return false;if(u.req&&!M[u.req])return false;if(u.ex&&M[u.ex])return false;return true})}
 function rollDraft(bonus){return withRng(DRNG,()=>rollDraft0(bonus))}
 function rollDraft0(bonus){const pool=eligible(),out=[];const evs=pool.filter(u=>u.evo);if(evs.length&&(bonus>0||R()<0.5)){const e=pick(evs);out.push(e);pool.splice(pool.indexOf(e),1)}const N=3+perk('fourth')-(hz('blind')?1:0);while(out.length<N&&pool.length){let tot=0;const ws=pool.map(u=>{const w=RAR[u.r].w*(u.r?1+bonus:1);tot+=w;return w});let x=R()*tot,i=0;while(i<ws.length-1&&x>ws[i]){x-=ws[i];i++}out.push(pool.splice(i,1)[0])}return out}
 function take(u){if(u.mode){mode=u.mode;for(const v of UP)if(v.mode)M[v.id]=0;M[u.id]=1;P.fireT=0}else M[u.id]=(M[u.id]||0)+1;

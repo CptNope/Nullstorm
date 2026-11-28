@@ -38,7 +38,7 @@ function buildWave0(n){const q=[];if(gmode==='rush'||n%5===0){q.push({t:1.5,f:()
  if(n>=(ax(6)?4:7)&&(n%5===2||n%5===4)){const ty=pick(['warlord','reaver']);q.push({t:t*0.45,f:()=>{spawn(ty,W/2,-50,{ty:140});banner={a:'MINIBOSS',b:ty==='warlord'?'Warlord':'Reaver',t:1.6,c:ET[ty].col};sfx.warn()}})}
  q.sort((a,b)=>a.t-b.t);return q}
 function spawnBoss(k){const B=BOSSES[(k-1)%BOSSES.length];P.bossHit=0;see('b',B.n);const e=spawn('boss',W/2,-90,{ty:170,pat:0,patT:0,k,fc:1.5,sa:0,ga:0,B,name:B.n,col:B.col,boss:1});e.hp=e.maxhp=520*(1+k*0.9)*(1+0.35*(k-1));if(ax(10)){e.p2=1;e.col=B.col2;e.r*=1.15}boss=e;sfx.warn()}
-function nextWave(){wave++;let tierBan=null;const nt=nullTier();
+function nextWave(){if(TRIAL&&wave>=TRIAL.goal){trialWin();return}wave++;let tierBan=null;const nt=nullTier();
  if(nt>RUN.tier){RUN.tier=nt;const pool=CORR.filter(c=>!RUN.corr.includes(c.id)),c=pool.length?pick(pool):null;if(c)RUN.corr.push(c.id);tierBan={a:'NULL TIER '+nt,b:c?c.n+': '+c.d:'The storm deepens',t:2.6,c:'#ff3fa4'};if(nt>=3)ach('tier3');sfx.warn()}
  spawnQ=buildWave(wave);waveT=0;phase='fight';vac=false;
  FIRE=(hz('storm')?1.35:1)*RUN.fire*(cr('haste')?1.15:1);hpMul=(1+(wave-1)*0.14+Math.max(0,wave-10)*0.1)*(hz('iron')?1.5:1)*RUN.hp*(ax(1)?1.15:1);bspd=Math.min(1.75,(1+wave*0.022)*(1+0.12*(M.greed||0)))*(hz('swift')?1.2:1)*RUN.bspd*(ax(8)?1.1:1);P.gemDmg=0;hazReset();

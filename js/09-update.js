@@ -1,7 +1,7 @@
 // Nullstorm · Per-frame simulation
 // ---------- main update ----------
 function sweep(a){let j=0;for(let i=0;i<a.length;i++){const o=a[i];if(!o.dead&&!o.gone)a[j++]=o}a.length=j}
-function update(dt){time+=dt;waveT+=dt;shake=Math.max(0,shake-dt*40);if(banner){banner.t-=dt;if(banner.t<=0)banner=null}
+function update(dt){time+=dt;waveT+=dt;P.time=(P.time||0)+dt;shake=Math.max(0,shake-dt*40);if(banner){banner.t-=dt;if(banner.t<=0)banner=null}
  while(spawnQ.length&&spawnQ[0].t<=waveT)spawnQ.shift().f();
  // player
  let dx=(K.arrowright||K.d?1:0)-(K.arrowleft||K.a?1:0),dy=(K.arrowdown||K.s?1:0)-(K.arrowup||K.w?1:0);

@@ -1,7 +1,7 @@
 // Nullstorm · Sound effects and the adaptive synthwave soundtrack
 // ---------- audio ----------
 let AC=null,muted=store.get('ns_mute',false),lastShot=0,lastGraze=0,noiseBuf=null,sfxBus=null,musBus=null,musFilt=null;
-const SET=Object.assign({mus:0.5,sfx:0.8,shake:1,fx:1},store.get('ns_set',{})||{});
+const SET=Object.assign({mus:0.5,sfx:0.8,shake:1,fx:1,speed:1,hc:0,hitbox:0},store.get('ns_set',{})||{});
 function applyVol(){if(!AC)return;sfxBus.gain.value=muted?0:SET.sfx;musBus.gain.value=muted?0:SET.mus*0.55}
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();sfxBus=AC.createGain();sfxBus.connect(AC.destination);musFilt=AC.createBiquadFilter();musFilt.type='lowpass';musFilt.frequency.value=16000;musBus=AC.createGain();musBus.connect(musFilt).connect(AC.destination);applyVol();MUS.next=AC.currentTime+0.1}catch(e){AC=null}}
 // ---- adaptive synthwave: chords per bar, layers by intensity ----

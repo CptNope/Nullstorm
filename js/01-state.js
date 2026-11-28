@@ -33,9 +33,11 @@ function dailyCfg(){const d=new Date(),key=d.getFullYear()*10000+(d.getMonth()+1
  const ship=(r()*5)|0,sh=HEAT.slice();for(let i=sh.length-1;i>0;i--){const j=(r()*(i+1))|0;[sh[i],sh[j]]=[sh[j],sh[i]]}const heatObj={};for(const h of sh.slice(0,2))heatObj[h.id]=1;
  const md=pk(['pulse','laser','scatter','rail','wave','glaive','flak','arc']),pool=UP.filter(u=>!u.mode&&!u.evo&&!u.lic&&!u.req&&!u.ex&&u.r<2),ups=[];
  while(ups.length<2){const u=pk(pool);if(!ups.includes(u.id))ups.push(u.id)}return{key,ship,heatObj,mode:md,ups}}
-const curHeat=()=>gmode==='daily'?(DAILY||(DAILY=dailyCfg())).heatObj:heat;
+const curHeat=()=>TRIAL?(TRIAL.heat||{}):gmode==='daily'?(DAILY||(DAILY=dailyCfg())).heatObj:heat;
 const hz=id=>!!curHeat()[id],heatN=()=>HEAT.filter(h=>curHeat()[h.id]).length,heatMul=()=>1+HEAT.reduce((t,h)=>t+(curHeat()[h.id]?h.b:0),0),hullCap=()=>hz('brittle')?2:99;
 const ACH=[
+ {id:'alltrials',n:'Trialmaster',d:'Clear every Trial',r:'+400 shards',s:400},
+ {id:'master5',n:'Signature Move',d:'Reach Mastery 5 with any ship',r:'+300 shards',s:300},
  {id:'tier3',n:'Null Walker',d:'Reach Null Tier 3 (wave 31)',r:'+300 shards',s:300},
  {id:'asc5',n:'Ascendant',d:'Unlock Ascension 5',r:'+250 shards',s:250},
  {id:'daily10',n:'Daily Grind',d:'Reach wave 10 in a Daily run',r:'+120 shards',s:120},
@@ -85,7 +87,7 @@ const ASC=[null,
  {n:'Velocity',d:'Enemy bullets 10% faster'},
  {n:'Attrition',d:'1 fewer bomb and shields recharge 50% slower'},
  {n:'Null Heart',d:'Bosses arrive already in their second form'}];
-const ax=n=>gmode!=='daily'&&ascL>=n,ascMul=()=>gmode==='daily'?1:1+0.15*ascL;
+const ax=n=>gmode!=='daily'&&!TRIAL&&ascL>=n,ascMul=()=>gmode==='daily'||TRIAL?1:1+0.15*ascL;
 // ---- Null Tiers: endless escalation past wave 20 ----
 const CORR=[
  {id:'swarm',n:'Swarm Surge',d:'Waves spawn 25% more enemies'},
@@ -96,3 +98,13 @@ const CORR=[
  {id:'elite',n:'Elite Tide',d:'Every enemy has a 50% chance to be an elite'},
  {id:'drain',n:'Entropy',d:'Your ultimate charges 30% slower'}];
 const cr=id=>!!(RUN.corr&&RUN.corr.includes(id)),nullTier=()=>wave>20?Math.floor((wave-21)/5)+1:0;
+// ---- Ship mastery: per-ship XP and five levels of perks ----
+const MXP=[0,150,400,800,1400,2200];
+const ALTC={striker:'#ff8af0',lancer:'#ffe14a',warden:'#ffd84a',phantom:'#6fffd8',wrecker:'#ff3b3b',hive:'#7ab8ff',revenant:'#c56bff'};
+const SIG={striker:'rapid',lancer:'spread',warden:'orbit',phantom:'warp',wrecker:'split',hive:'missile',revenant:'crit'};
+const MPERK=[null,'Mastery paint','+1 starting reroll','Start at +1 weapon power','Ultimate starts half charged and charges 15% faster','Signature upgrade at the start'];
+for(const k of['mxp','paint','trials','stats'])if(!meta[k]||typeof meta[k]!=='object')meta[k]={};
+let TRIAL=null,trialPrevMode='std';
+const mxp=id=>+meta.mxp[id]||0,mlvl=id=>{let l=0;for(let i=1;i<MXP.length;i++)if(mxp(id)>=MXP[i])l=i;return l};
+const ml=n=>!TRIAL&&gmode!=='daily'&&mlvl(SHIP.id)>=n;
+const shipCol=()=>meta.paint[SHIP.id]&&mlvl(SHIP.id)>=1?ALTC[SHIP.id]:SHIP.c;
