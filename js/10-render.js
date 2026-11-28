@@ -62,18 +62,19 @@ function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation
  ctx.globalCompositeOperation='source-over';
  const blink=P.inv>0&&((time*20|0)%2);
  if(M.clone)drawShip(W-P.x,P.y,'#ff8af0',0.45);
- if(P.dashI>0)drawShip(P.x,P.y,'#ffffff',0.8);else if(!blink)drawShip(P.x,P.y,P.od>0?'#ff3fa4':SHIP.c,1);
+ if(P.dashI>0)drawShip(P.x,P.y,'#ffffff',0.8);else if(!blink)drawShip(P.x,P.y,P.od>0?'#ff3fa4':shipCol(),1);
  ctx.globalCompositeOperation='lighter';
  for(const[x,y]of orbs){poly(SH.dia,x,y,7,time*5,M.deflect?'#ff9af0':'#b8fbff')}
  if(P.shield){ctx.strokeStyle='rgba(79,243,255,.6)';ctx.lineWidth=2;ctx.beginPath();for(const[a,b]of reg(6,time)){ctx.lineTo(P.x+a*26,P.y+b*26)}ctx.closePath();ctx.stroke()}
  ultRender();
  if(P.bubble>0){ctx.strokeStyle='rgba(79,243,255,'+(0.4+0.3*Math.sin(time*10))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y,34,0,TAU);ctx.stroke()}
  if(M.warp){ctx.strokeStyle='rgba(122,184,255,.18)';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(P.x,P.y,70+35*M.warp,0,TAU);ctx.stroke();ctx.setLineDash([])}
- if(P.focus){if(M.absorb){ctx.fillStyle='rgba(197,107,255,.12)';ctx.strokeStyle='rgba(197,107,255,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(P.x,P.y,28+16*M.absorb,0,TAU);ctx.fill();ctx.stroke()}
+ if(P.focus||SET.hitbox){if(M.absorb&&P.focus){ctx.fillStyle='rgba(197,107,255,.12)';ctx.strokeStyle='rgba(197,107,255,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(P.x,P.y,28+16*M.absorb,0,TAU);ctx.fill();ctx.stroke()}
   ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';ctx.strokeStyle='#ff3fa4';ctx.lineWidth=2;ctx.beginPath();ctx.arc(P.x,P.y,3.5,0,TAU);ctx.fill();ctx.stroke();ctx.globalCompositeOperation='lighter'}
  if(P.charge>0.05){ctx.strokeStyle=P.charge>0.5?'#ffe14a':'rgba(255,225,74,.4)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y,22,-Math.PI/2,-Math.PI/2+TAU*P.charge/1.6);ctx.stroke()}
  // enemy bullets
- for(const b of EB){ctx.fillStyle=b.col;ctx.globalAlpha=tstop>0?0.2:0.32;ctx.beginPath();ctx.arc(b.x,b.y,b.r*1.75,0,TAU);ctx.fill();ctx.globalAlpha=tstop>0?0.5:0.9;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill()}
+ if(SET.hc){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=tstop>0?0.5:1;for(const b of EB){ctx.fillStyle='#000';ctx.beginPath();ctx.arc(b.x,b.y,b.r+2.4,0,TAU);ctx.fill();ctx.fillStyle=b.col;ctx.beginPath();ctx.arc(b.x,b.y,b.r+0.9,0,TAU);ctx.fill()}ctx.globalCompositeOperation='lighter'}
+ else for(const b of EB){ctx.fillStyle=b.col;ctx.globalAlpha=tstop>0?0.2:0.32;ctx.beginPath();ctx.arc(b.x,b.y,b.r*1.75,0,TAU);ctx.fill();ctx.globalAlpha=tstop>0?0.5:0.9;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill()}
  ctx.globalAlpha=1;ctx.fillStyle='#ffffff';ctx.beginPath();for(const b of EB){ctx.moveTo(b.x+b.r*0.5,b.y);ctx.arc(b.x,b.y,b.r*0.5,0,TAU)}ctx.fill();
  // fx
  ctx.lineWidth=2;for(const p of FX){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.col;ctx.beginPath();if(p.ghost){ctx.arc(p.x,p.y,8,0,TAU)}else{ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*0.04,p.y-p.vy*0.04)}ctx.stroke()}

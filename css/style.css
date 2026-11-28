@@ -77,3 +77,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 /* Donate links: title screen and side panel */
 .ov p.sup{font-size:.82em}.sup a,.supside a{color:var(--yl);text-decoration:underline;text-underline-offset:.2em}.sup a:hover,.supside a:hover{color:#fff}.sup a:focus-visible,.supside a:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
 .supside{margin:-6px 0 0;font-size:13px;color:var(--dim)}
+.cx>button{display:grid;grid-template-columns:40px 1fr;gap:.6em;align-items:center;text-align:left;background:#120d2e;border:1px solid var(--line);padding:.5em .6em;font:inherit;font-size:.82em;color:var(--ink);cursor:pointer;min-height:44px}.cx>button:hover,.cx>button:focus-visible{border-color:var(--cy)}
+.lstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:.4em;width:100%;max-width:32em}.lstats div{background:#120d2e;border:1px solid var(--line);padding:.45em .6em;text-align:left}.lstats small{display:block;color:var(--dim);font-size:.75em}.lstats b{font:700 1em Orbitron,sans-serif}
+.sets select{font:inherit;font-size:16px;min-height:44px;background:#120d2e;color:var(--ink);border:1px solid var(--line);padding:0 .6em}
+#bPaint{font-size:.75em;padding:.55em 1.2em}

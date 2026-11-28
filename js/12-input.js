@@ -6,7 +6,7 @@ addEventListener('keydown',e=>{audioInit();const k=e.key.toLowerCase();if(['arro
 function press(k,e){
  if(k==='m'){muted=!muted;store.set('ns_mute',muted);applyVol();return}
  const on=id=>$('#'+id).classList.contains('on');
- if(on('ovSet')||on('ovHangar')||on('ovRec')||on('ovCodex')){if(k==='escape')$(on('ovSet')?'#bSBack':on('ovRec')?'#bRBack':on('ovCodex')?'#bCxBack':'#bHBack').click();return}
+ if(on('ovSet')||on('ovHangar')||on('ovRec')||on('ovCodex')||on('ovTrials')){if(k==='escape')$(on('ovSet')?'#bSBack':on('ovRec')?'#bRBack':on('ovCodex')?'#bCxBack':on('ovTrials')?'#bTrBack':'#bHBack').click();return}
  if(state==='title'){if(k==='enter'||k===' ')reset();else if(k==='arrowleft'||k==='a')selShip(shipSel-1);else if(k==='arrowright'||k==='d')selShip(shipSel+1)}
  else if(state==='over'&&(k==='enter'||k===' ')&&on('ovOver'))toTitle();
  else if(state==='play'){if(k==='v'||k==='u')ult();else if(k==='x'||k==='k')bomb();else if(k==='c'||k==='l')dash();else if(k==='p'||k==='escape')pause()}

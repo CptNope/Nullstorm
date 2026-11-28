@@ -44,9 +44,10 @@
      <div class="seg" id="modes"><button data-m="std">Standard</button><button data-m="rush">Boss Rush</button><button data-m="daily">Daily</button></div>
      <div class="ships" id="ships"></div>
      <p id="shipDesc"></p>
+     <button class="btn alt" id="bPaint" hidden>Paint</button>
      <div class="ascrow" id="ascRow"><button class="btn alt" id="ascDn" aria-label="Lower ascension">−</button><div><b id="ascTxt"></b><small id="ascDesc"></small></div><button class="btn alt" id="ascUp" aria-label="Raise ascension">+</button></div>
      <details id="heatBox"><summary id="heatSum">Heat</summary><div class="heats" id="heats"></div></details>
-     <div class="trow"><button class="btn" id="bStart">Launch</button><button class="btn alt" id="bHangar">Hangar</button><button class="btn alt" id="bRec">Records</button><button class="btn alt" id="bCodex">Codex</button><button class="btn alt" id="bSet1">Settings</button><button class="btn alt" id="bInstall" hidden>Install</button></div>
+     <div class="trow"><button class="btn" id="bStart">Launch</button><button class="btn alt" id="bHangar">Hangar</button><button class="btn alt" id="bTrials">Trials</button><button class="btn alt" id="bRec">Records</button><button class="btn alt" id="bCodex">Codex</button><button class="btn alt" id="bSet1">Settings</button><button class="btn alt" id="bInstall" hidden>Install</button></div>
      <p id="tHi"></p>
      <p class="sup">Nullstorm is free. Enjoying it? <a href="https://cptnope.itch.io/nullstorm/donate" target="_blank" rel="noopener">Support it with a donation on itch.io</a>. A game by <a href="https://jeremyanderson.tech/" target="_blank" rel="noopener">Jeremy Anderson Tech</a>.</p>
     </div>
@@ -63,6 +64,9 @@
       <label>Sound effects volume<input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
       <label class="tg"><input type="checkbox" id="sShake">Screen shake</label>
       <label class="tg"><input type="checkbox" id="sFx">Full particle effects</label>
+      <label>Game speed (assist)<select id="sSpd"><option value="1">100%</option><option value="0.85">85% · shards ×0.75</option><option value="0.7">70% · shards ×0.5</option></select></label>
+      <label class="tg"><input type="checkbox" id="sHc">High-contrast bullets</label>
+      <label class="tg"><input type="checkbox" id="sHit">Always show hitbox</label>
      </div>
      <p class="small">Gamepad: left stick or d-pad to move · A dash · B / X bomb · any trigger or bumper to focus · Y reroll · Back banish · Start pause</p>
      <button class="btn alt" id="bReset">Reset all progress</button>
@@ -71,6 +75,7 @@
     <div class="ov" id="ovRec">
      <h2>Records</h2>
      <p>Your ten best runs on this device.</p>
+     <div class="lstats" id="lStats"></div>
      <table class="rec"><thead><tr><th>#</th><th>Score</th><th>Wave</th><th>Ship</th><th>Mode</th><th>Date</th></tr></thead><tbody id="recBody"></tbody></table>
      <button class="btn" id="bRBack">Back</button>
     </div>
@@ -80,6 +85,13 @@
      <p id="cxCount"></p>
      <div class="cx" id="cxBody"></div>
      <button class="btn" id="bCxBack">Back</button>
+    </div>
+    <div class="ov" id="ovTrials">
+     <h2>Trials</h2>
+     <p>Hand-made challenge runs. Each pays its shard reward the first time you clear it. Ascension and Mastery perks are off, and locked ships can be flown here.</p>
+     <p id="trCount"></p>
+     <div class="cx" id="trBody"></div>
+     <button class="btn" id="bTrBack">Back</button>
     </div>
     <div class="ov" id="ovEvent">
      <h2>Anomaly detected</h2>
@@ -101,7 +113,7 @@
      <button class="btn alt" id="bQuit">Quit to title</button>
     </div>
     <div class="ov" id="ovOver">
-     <h2>Ship lost</h2>
+     <h2 id="oHead">Ship lost</h2>
      <p id="oStats"></p>
      <ul class="build" id="overBuild"></ul>
      <button class="btn" id="bRetry">Back to hangar bay</button>
@@ -154,5 +166,6 @@
 <script src="js/13-hazards.js"></script>
 <script src="js/14-ultimates.js"></script>
 <script src="js/15-main.js"></script>
+<script src="js/16-trials.js"></script>
 </body>
 </html>

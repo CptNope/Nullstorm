@@ -28,6 +28,9 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 - [Meta-progression](#meta-progression)
 - [Ascension](#ascension)
 - [Null Tiers](#null-tiers)
+- [Ship mastery](#ship-mastery)
+- [Trials](#trials)
+- [Assist and accessibility](#assist-and-accessibility)
 - [Scoring and shards](#scoring-and-shards)
 - [Architecture](#architecture)
 - [Saved data](#saved-data)
@@ -55,6 +58,9 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 | Difficulty ladder | 10 Ascension levels on top of Heat, each unlocked by surviving to wave 15 |
 | Endless | Null Tiers every 5 waves past 20, each adding one of 7 corruptions |
 | App | Installable PWA with offline play and an update notice |
+| Mastery | Per-ship XP and 5 levels of perks, ending in a signature starting upgrade and an alternate paint |
+| Trials | 7 hand-made challenge runs with fixed setups and one-time shard rewards |
+| Accessibility | Game-speed assist, high-contrast bullets, always-visible hitbox and lifetime stats |
 | Risk / reward | 6 heat modifiers and 9 anomaly deals |
 | Audio | Procedural synthwave that changes with the game state, plus synthesized sound effects |
 | Input | Keyboard, touch (drag to move, with on-screen buttons) and gamepad |
@@ -589,6 +595,82 @@ Standard mode is endless. From **wave 21**, every 5 waves raise the Null Tier by
 | **Elite Tide** | Every enemy has a 50% chance to be an elite |
 | **Entropy** | Your ultimate charges 30% slower |
 
+## Ship mastery
+
+Each ship earns mastery XP at the end of every run, including Daily runs and Trials:
+
+`XP = round((10·wave + 40·bosses + kills/10) × (1 + 0.1·Ascension level))`
+
+Levels unlock perks for that ship. Perks are switched off in the Daily and in Trials, so those stay fair. Each ship card on the title screen shows its mastery level, and the description lists your progress and unlocked perks.
+
+| Level | XP needed | Perk |
+|---|---|---|
+| 1 | 150 | Mastery paint: an alternate colour, switched on the title screen |
+| 2 | 400 | +1 starting reroll |
+| 3 | 800 | Start at +1 weapon power |
+| 4 | 1,400 | Ultimate starts half charged and charges 15% faster |
+| 5 | 2,200 | Signature upgrade at the start of every run (below) |
+
+| Ship | Mastery paint | Signature upgrade |
+|---|---|---|
+| **Striker** | `#ff8af0` | Overclock |
+| **Lancer** | `#ffe14a` | Fan Array |
+| **Warden** | `#ffd84a` | Satellite (+1) |
+| **Phantom** | `#6fffd8` | Chrono Field |
+| **Wrecker** | `#ff3b3b` | Fracture |
+| **Hive** | `#7ab8ff` | Swarm Pods (+1) |
+| **Revenant** | `#c56bff` | Weak Point |
+
+```mermaid
+flowchart LR
+    RUN([Run ends]) --> XP["Mastery XP<br/>10·wave + 40·bosses + kills/10"]
+    XP --> LV{{Level up?}}
+    LV -- yes --> TOAST[Toast and game-over note]
+    LV --> PERKS[Perks 1…L apply next run<br/>Standard and Boss Rush only]
+    PERKS --> P1[Paint] & P2[+1 reroll] & P3[+1 power] & P4[Ultimate head start] & P5[Signature upgrade]
+```
+
+## Trials
+
+Trials are hand-made challenge runs, opened with **Trials** on the title screen. Each one fixes the ship, mode and rules, and pays its shard reward the **first** time you clear it. Ascension and Mastery perks are off, and locked ships can be flown in their Trial. Clearing all seven earns the Trialmaster achievement.
+
+| Trial | Ship | Mode | Rules | Goal | Reward |
+|---|---|---|---|---|---|
+| **Glass Act** | Striker | Standard | Starts with Glass Cannon (1 hull, 2.2× damage) | Clear wave 10 | 150 |
+| **Hands Off** | Hive | Standard | No main gun; weapon cards never appear | Clear wave 8 | 150 |
+| **Gauntlet** | Warden | Boss Rush | — | Beat 3 bosses | 200 |
+| **Bullet Ballet** | Phantom | Standard | Heat: Bullet Storm + Swift Lead; no bombs at all | Clear wave 10 | 200 |
+| **One Shot** | Lancer | Standard | Railgun; no rerolls or banishes | Clear wave 12 | 180 |
+| **Null Dive** | Wrecker | Standard | Starts at wave 21 (Null Tier 1) in sector 5 with 6 random upgrades and power 3 | Clear wave 25 | 250 |
+| **No Choices** | Revenant | Standard | 8 random upgrades; no drafts or anomalies, ever | Clear wave 10 | 220 |
+
+```mermaid
+stateDiagram-v2
+    [*] --> TrialList: Trials button
+    TrialList --> Setup: pick a trial
+    Setup --> Play: fixed ship, weapon, heat and starting upgrades
+    Play --> Draft: wave cleared (skipped in No Choices)
+    Draft --> Play
+    Play --> Complete: goal wave cleared
+    Play --> Failed: hull 0
+    Complete --> [*]: first clear pays the reward, plus mastery XP
+    Failed --> [*]: mastery XP and stats still count
+```
+
+## Assist and accessibility
+
+Settings:
+
+| Setting | Effect | Cost |
+|---|---|---|
+| **Game speed** 100% / 85% / 70% | Slows the whole simulation: bullets, enemies and timers | Shards ×0.75 at 85%, ×0.5 at 70%. The run is marked "Assist" in Records |
+| **High-contrast bullets** | Enemy bullets get a dark outline and a solid fill, so they stand out against busy effects | None |
+| **Always show hitbox** | Shows your hitbox dot even when you're not focusing | None |
+| Screen shake, particle effects | Turn off camera shake, or cut particles to a third | None |
+| Music and sound volume | Separate volume sliders | None |
+
+**Records** also shows lifetime stats: runs, kills, grazes, bosses beaten, waves cleared, best wave, shards earned, time played and Trials cleared.
+
 ### Achievements
 
 | Achievement | Requirement | Reward |
@@ -596,6 +678,8 @@ Standard mode is endless. From **wave 21**, every 5 waves raise the Null Tier by
 | **Null Walker** | Reach Null Tier 3 (wave 31) | +300 shards |
 | **Ascendant** | Unlock Ascension 5 | +250 shards |
 | **Daily Grind** | Reach wave 10 in a Daily run | +120 shards |
+| **Trialmaster** | Clear every Trial | +400 shards |
+| **Signature Move** | Reach Mastery 5 with any ship | +300 shards |
 | **Deep Run** | Reach wave 10 | Unlocks the Hive |
 | **Untouched** | Beat a boss without being hit during the fight | Unlocks the Revenant |
 | **Alchemist** | Own 3 evolutions in one run | +100 shards |
@@ -614,14 +698,14 @@ Standard mode is endless. From **wave 21**, every 5 waves raise the Null Tier by
 | Multiplier | +0.06 per kill (+0.3 for big ones), max ×32. It starts decaying after 2.5s without a kill and resets when you're hit |
 | Graze | +20 × multiplier, plus ultimate charge (and Overdrive charge with Graze Reactor) |
 | Gems | 10 × value × wave × max(1, multiplier/2) |
-| Shards per run | `round((10 + score/2000 + 5·wave + 25·bosses) × heat × ascension × (1 + 0.25·null tier) × (Rush 1.2 / Daily 1.5))` |
+| Shards per run | `round((10 + score/2000 + 5·wave + 25·bosses) × heat × ascension × (1 + 0.25·null tier) × (Rush 1.2 / Daily 1.5) × assist (1 / 0.75 / 0.5))`. Trials also pay their reward on the first clear |
 | Score multipliers | Greed (1.5ⁿ) × heat × ascension (1 + 0.15·L) × null tier (1 + 0.25·t) |
 
 ---
 
 ## Architecture
 
-The 16 classic scripts share one global scope and load in numbered order. Every function is called at runtime, so only top-level statements depend on the order.
+The 17 classic scripts share one global scope and load in numbered order. Every function is called at runtime, so only top-level statements depend on the order.
 
 ```mermaid
 flowchart LR
@@ -648,8 +732,9 @@ flowchart LR
         C11[11-ui<br/>overlays · hangar · codex]
         C12[12-input<br/>keys · touch · gamepad]
     end
-    C15[15-main<br/>loop]
-    C00 --> C01 --> C02 --> C03 --> C04 --> C05 --> C06 --> C07 --> C08 --> C09 --> C10 --> C11 --> C12 --> C13 --> C14 --> C15
+    C15[15-main<br/>loop · PWA]
+    C16[16-trials<br/>challenge runs]
+    C00 --> C01 --> C02 --> C03 --> C04 --> C05 --> C06 --> C07 --> C08 --> C09 --> C10 --> C11 --> C12 --> C13 --> C14 --> C15 --> C16
 ```
 
 ### Frame loop
@@ -738,7 +823,8 @@ Nullstorm/
 │   ├── 12-input.js     # keyboard, touch, gamepad
 │   ├── 13-hazards.js   # sector hazards
 │   ├── 14-ultimates.js # ship ultimates
-│   └── 15-main.js      # main loop
+│   ├── 15-main.js      # main loop, install prompt, service worker registration
+│   └── 16-trials.js    # Trials: setups, rules, completion
 ├── manifest.webmanifest  # PWA manifest (name, colours, icons)
 ├── sw.js               # service worker: offline cache, versioned
 ├── icons/              # 192/512 app icons, maskable icon, Apple touch icon
@@ -758,7 +844,7 @@ Everything is saved in `localStorage` on the player's device. Nothing is sent an
 
 | Key | Contents |
 |---|---|
-| `ns_meta` | Shards, perk levels, licences, achievements, codex discoveries, highest unlocked Ascension |
+| `ns_meta` | Shards, perk levels, licences, achievements, codex discoveries, highest unlocked Ascension, mastery XP and paints, cleared Trials, lifetime stats |
 | `ns_asc` | Selected Ascension level |
 | `ns_runs` | Top 10 runs (score, wave, ship, mode, heat, ascension, date) |
 | `ns_best` | Best wave per ship |
@@ -766,7 +852,7 @@ Everything is saved in `localStorage` on the player's device. Nothing is sent an
 | `ns_daily` | Today's Daily key, best score and number of tries |
 | `ns_heat` | Heat modifiers you've switched on |
 | `ns_mode` / `ns_ship` | Last mode and ship |
-| `ns_set` | Music and sound volume, screen shake, particle level |
+| `ns_set` | Music and sound volume, screen shake, particle level, game speed, high-contrast bullets, hitbox |
 | `ns_mute` | Mute toggle |
 
 **Settings → Reset all progress** (click twice) clears shards, unlocks, records, codex discoveries and Daily history.
