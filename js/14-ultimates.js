@@ -1,6 +1,6 @@
 // Nullstorm · Ship ultimates: charged signature abilities (one per ship)
 const SHOCK=[];
-function ultGain(v){if(!P||P.ultT>0)return;const was=P.ult>=100;P.ult=Math.min(100,P.ult+v);if(!was&&P.ult>=100){text(P.x,P.y-40,'ULTIMATE READY','#ffe14a');tone(660,0.3,'triangle',0.08,1320)}}
+function ultGain(v){if(!P||P.ultT>0)return;if(cr('drain'))v*=0.7;const was=P.ult>=100;P.ult=Math.min(100,P.ult+v);if(!was&&P.ult>=100){text(P.x,P.y-40,'ULTIMATE READY','#ffe14a');tone(660,0.3,'triangle',0.08,1320)}}
 const shadowPos=()=>[0,1,2].map(i=>{const a=time*2+i*TAU/3;return[P.x+Math.cos(a)*62,P.y+Math.sin(a)*30]});
 function ult(){if(state!=='play'||!P||P.ult<100)return;P.ult=0;const id=SHIP.id,u=ULTS[id];banner={a:u.n.toUpperCase(),b:'',t:1.2,c:SHIP.c};sfx.bomb();shake=12;
  if(id==='striker'||id==='warden')P.ultT=6;else if(id==='lancer')P.ultT=4;else if(id==='phantom')P.ultT=5;

@@ -36,6 +36,8 @@ function dailyCfg(){const d=new Date(),key=d.getFullYear()*10000+(d.getMonth()+1
 const curHeat=()=>gmode==='daily'?(DAILY||(DAILY=dailyCfg())).heatObj:heat;
 const hz=id=>!!curHeat()[id],heatN=()=>HEAT.filter(h=>curHeat()[h.id]).length,heatMul=()=>1+HEAT.reduce((t,h)=>t+(curHeat()[h.id]?h.b:0),0),hullCap=()=>hz('brittle')?2:99;
 const ACH=[
+ {id:'tier3',n:'Null Walker',d:'Reach Null Tier 3 (wave 31)',r:'+300 shards',s:300},
+ {id:'asc5',n:'Ascendant',d:'Unlock Ascension 5',r:'+250 shards',s:250},
  {id:'daily10',n:'Daily Grind',d:'Reach wave 10 in a Daily run',r:'+120 shards',s:120},
  {id:'w10',n:'Deep Run',d:'Reach wave 10',r:'Unlocks the Hive'},
  {id:'flawless',n:'Untouched',d:'Beat a boss without being hit during the fight',r:'Unlocks the Revenant'},
@@ -44,7 +46,7 @@ const ACH=[
  {id:'rush3',n:'Gauntlet',d:'Beat 3 bosses in Boss Rush',r:'+150 shards',s:150},
  {id:'heat3',n:'Furnace',d:'Reach wave 10 with 3+ heat modifiers',r:'+200 shards',s:200},
  {id:'w20',n:'Into the Null',d:'Reach wave 20',r:'+250 shards',s:250}];
-let RUN={hp:1,bspd:1,fire:1,dmg:1,noHeal:0,taken:[]},evChoices=[],evSel=0;
+let RUN={hp:1,bspd:1,fire:1,dmg:1,noHeal:0,taken:[],corr:[],tier:0},evChoices=[],evSel=0;
 const EVENTS=[
  {n:'Overcharge',d:'+1 weapon power now. Enemies get 15% more HP for the rest of the run.',ok:()=>P.power<4,go:()=>{P.power++;RUN.hp*=1.15}},
  {n:'Blood Price',d:'Lose 1 max hull. Gain 2 random upgrade levels.',ok:()=>P.maxHp>1,go:()=>{P.maxHp--;P.hp=Math.min(P.hp,P.maxHp);grantRandom(2)}},
@@ -69,3 +71,28 @@ const TURRETS=[],E=[],PB=[],EB=[],G=[],PU=[],FX=[],RINGS=[],BOLTS=[],TXT=[],TRAI
 let orbs=[],beams=[],killQ=[];
 const stars=Array.from({length:110},()=>({x:R()*W,y:R()*H,z:rnd(0.2,1)}));
 function see(cat,id){const m=meta.seen[cat]||(meta.seen[cat]={});if(!m[id]){m[id]=1;saveMeta()}}
+// ---- Ascension: cumulative difficulty ladder above Heat ----
+if(typeof meta.asc!=='number')meta.asc=0;
+let ascL=Math.max(0,Math.min(meta.asc,store.get('ns_asc',0)|0));
+const ASC=[null,
+ {n:'Hardened',d:'Enemies have 15% more HP'},
+ {n:'Scarcity',d:'Start with 1 fewer reroll'},
+ {n:'Early Elites',d:'Elites appear from wave 3, and more often'},
+ {n:'Fury',d:'Bosses fire 15% faster'},
+ {n:'Thin Margins',d:'Hull repair drops are halved'},
+ {n:'Hunted',d:'Minibosses appear from wave 4'},
+ {n:'Fragile',d:'Start with 1 less hull (minimum 1)'},
+ {n:'Velocity',d:'Enemy bullets 10% faster'},
+ {n:'Attrition',d:'1 fewer bomb and shields recharge 50% slower'},
+ {n:'Null Heart',d:'Bosses arrive already in their second form'}];
+const ax=n=>gmode!=='daily'&&ascL>=n,ascMul=()=>gmode==='daily'?1:1+0.15*ascL;
+// ---- Null Tiers: endless escalation past wave 20 ----
+const CORR=[
+ {id:'swarm',n:'Swarm Surge',d:'Waves spawn 25% more enemies'},
+ {id:'rebound',n:'Rebound',d:'Enemy bullets bounce off the side walls once'},
+ {id:'spite',n:'Death Throes',d:'Every enemy fires a small ring when destroyed'},
+ {id:'armor',n:'Plating',d:'All enemies take 15% less damage'},
+ {id:'haste',n:'Overclocked Foes',d:'Enemies fire 15% faster'},
+ {id:'elite',n:'Elite Tide',d:'Every enemy has a 50% chance to be an elite'},
+ {id:'drain',n:'Entropy',d:'Your ultimate charges 30% slower'}];
+const cr=id=>!!(RUN.corr&&RUN.corr.includes(id)),nullTier=()=>wave>20?Math.floor((wave-21)/5)+1:0;

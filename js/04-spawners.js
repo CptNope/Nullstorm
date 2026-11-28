@@ -16,13 +16,13 @@ const BOSSES=[
  {n:'THE MAW',col:'#ffb04a',col2:'#ff3b3b',pats2:['petal','summon','spiral','gapring','stream'],shape:'maw',pats:['petal','gapring','summon','stream','spiral','orbs']},
  {n:'SERAPH',col:'#7ad7ff',col2:'#ffe14a',shape:'seraph',pats:['wings','rain','lances','halo','seekers','gapring'],pats2:['wings','halo','lances','rain','spiral']}];
 function spawn(type,x,y,o){const d=ET[type];if(type!=='boss')see('e',type);const e={id:eid++,type,x,y,hp:d.hp*hpMul,maxhp:d.hp*hpMul,r:d.r,score:d.score,col:d.col,shape:d.shape,big:d.big,t:0,ft:rnd(0.6,1.6),seed:R()*TAU,rot:0,flash:0,vy:120,sa:0,dir:R()<.5?1:-1};if(o)Object.assign(e,o);
- if(type!=='boss'&&type!=='shard'&&type!=='rock'&&!d.mini&&gmode!=='rush'&&wave>=6&&R()<Math.min(0.25,0.06+0.012*(wave-6))){e.elite=pick(['armored','hasty','vengeful','regen']);e.score*=4;if(e.elite==='armored'){e.hp*=3;e.maxhp*=3}}
+ if(type!=='boss'&&type!=='shard'&&type!=='rock'&&!d.mini&&gmode!=='rush'&&(cr('elite')?R()<0.5:wave>=(ax(3)?3:6)&&R()<Math.min(0.3,(ax(3)?0.11:0.06)+0.012*Math.max(0,wave-6)))){e.elite=pick(['armored','hasty','vengeful','regen']);e.score*=4;if(e.elite==='armored'){e.hp*=3;e.maxhp*=3}}
  E.push(e);return e}
 const bossK=n=>gmode==='rush'?n:n/5;
 function buildWave(n){return withRng(WRNG,()=>buildWave0(n))}
 function buildWave0(n){const q=[];if(gmode==='rush'||n%5===0){q.push({t:1.5,f:()=>spawnBoss(bossK(n))});return q}
  const opts=[['drone',1,4],['weaver',2,5],['spinner',3,4],['layer',3,4],['sniper',4,4],['splitter',5,5],['tank',6,6],['bulwark',7,6],['carrier',8,10]];
- let budget=10+n*4.5,t=0.6;
+ let budget=(10+n*4.5)*(cr('swarm')?1.25:1),t=0.6;
  while(budget>0){const av=opts.filter(o=>n>=o[1]);const o=pick(av);budget-=o[2];const tt=t;
   const g=o[0];
   if(g==='drone'){const x0=rnd(60,W-60),cnt=5;for(let i=0;i<cnt;i++)q.push({t:tt+i*0.17,f:()=>spawn('drone',clamp(x0+rnd(-20,20),20,W-20),-20,{vy:rnd(120,160)})})}
@@ -35,12 +35,16 @@ function buildWave0(n){const q=[];if(gmode==='rush'||n%5===0){q.push({t:1.5,f:()
   else if(g==='bulwark'){q.push({t:tt,f:()=>spawn('bulwark',rnd(90,W-90),-30,{ty:rnd(110,220),sh:1,sht:2.4})})}
   else if(g==='carrier'){q.push({t:tt,f:()=>spawn('carrier',W/2+rnd(-100,100),-60,{ty:150})})}
   t+=Math.max(0.5,1.2-n*0.04)+o[2]*0.16}
- if(n>=7&&(n%5===2||n%5===4)){const ty=pick(['warlord','reaver']);q.push({t:t*0.45,f:()=>{spawn(ty,W/2,-50,{ty:140});banner={a:'MINIBOSS',b:ty==='warlord'?'Warlord':'Reaver',t:1.6,c:ET[ty].col};sfx.warn()}})}
+ if(n>=(ax(6)?4:7)&&(n%5===2||n%5===4)){const ty=pick(['warlord','reaver']);q.push({t:t*0.45,f:()=>{spawn(ty,W/2,-50,{ty:140});banner={a:'MINIBOSS',b:ty==='warlord'?'Warlord':'Reaver',t:1.6,c:ET[ty].col};sfx.warn()}})}
  q.sort((a,b)=>a.t-b.t);return q}
-function spawnBoss(k){const B=BOSSES[(k-1)%BOSSES.length];P.bossHit=0;see('b',B.n);const e=spawn('boss',W/2,-90,{ty:170,pat:0,patT:0,k,fc:1.5,sa:0,ga:0,B,name:B.n,col:B.col,boss:1});e.hp=e.maxhp=520*(1+k*0.9)*(1+0.35*(k-1));boss=e;sfx.warn()}
-function nextWave(){wave++;spawnQ=buildWave(wave);waveT=0;phase='fight';vac=false;
- FIRE=(hz('storm')?1.35:1)*RUN.fire;hpMul=(1+(wave-1)*0.14+Math.max(0,wave-10)*0.1)*(hz('iron')?1.5:1)*RUN.hp;bspd=Math.min(1.75,(1+wave*0.022)*(1+0.12*(M.greed||0)))*(hz('swift')?1.2:1)*RUN.bspd;P.gemDmg=0;hazReset();
+function spawnBoss(k){const B=BOSSES[(k-1)%BOSSES.length];P.bossHit=0;see('b',B.n);const e=spawn('boss',W/2,-90,{ty:170,pat:0,patT:0,k,fc:1.5,sa:0,ga:0,B,name:B.n,col:B.col,boss:1});e.hp=e.maxhp=520*(1+k*0.9)*(1+0.35*(k-1));if(ax(10)){e.p2=1;e.col=B.col2;e.r*=1.15}boss=e;sfx.warn()}
+function nextWave(){wave++;let tierBan=null;const nt=nullTier();
+ if(nt>RUN.tier){RUN.tier=nt;const pool=CORR.filter(c=>!RUN.corr.includes(c.id)),c=pool.length?pick(pool):null;if(c)RUN.corr.push(c.id);tierBan={a:'NULL TIER '+nt,b:c?c.n+': '+c.d:'The storm deepens',t:2.6,c:'#ff3fa4'};if(nt>=3)ach('tier3');sfx.warn()}
+ spawnQ=buildWave(wave);waveT=0;phase='fight';vac=false;
+ FIRE=(hz('storm')?1.35:1)*RUN.fire*(cr('haste')?1.15:1);hpMul=(1+(wave-1)*0.14+Math.max(0,wave-10)*0.1)*(hz('iron')?1.5:1)*RUN.hp*(ax(1)?1.15:1);bspd=Math.min(1.75,(1+wave*0.022)*(1+0.12*(M.greed||0)))*(hz('swift')?1.2:1)*RUN.bspd*(ax(8)?1.1:1);P.gemDmg=0;hazReset();
+ if(gmode!=='daily'&&wave>=15&&ascL===meta.asc&&meta.asc<10){meta.asc++;saveMeta();toast('Ascension '+meta.asc+' unlocked: '+ASC[meta.asc].n);if(meta.asc>=5)ach('asc5')}
  if(wave>=10)ach('w10');if(wave>=20)ach('w20');if(wave>=10&&heatN()>=3)ach('heat3');
  TURRETS.length=0;for(let i=0;i<(M.sentry||0);i++)TURRETS.push({x:W*(i+1)/(M.sentry+1),y:H-34,ft:rnd(0,0.4)});
  banner=(gmode==='rush'||wave%5===0)?{a:'WARNING',b:BOSSES[(bossK(wave)-1)%BOSSES.length].n+' approaching',t:2.6,c:'#ff3fa4'}:{a:'WAVE '+wave,b:wave===1?'Survive. Then rebuild.':wave%5===1?'Sector '+(sector+1)+(sectorHaz(sector).length?' · '+sectorHaz(sector).map(k=>HZNAME[k]).join(' + '):''):'',t:1.8,c:'#4ff3ff'};
+ if(tierBan)banner=tierBan;
  state='play'}

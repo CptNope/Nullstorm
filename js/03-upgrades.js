@@ -73,4 +73,4 @@ function take(u){if(u.mode){mode=u.mode;for(const v of UP)if(v.mode)M[v.id]=0;M[
 
 const dmgMul=()=>(1+0.25*(M.dmg||0))*(M.glass?2.2:1)*(P.od>0?1.5:1)*(1+0.15*(P.power-1))*(SHIP.dmg||1)*(M.e_blood?1+0.015*P.frenzy:1)*(1+(P.gemDmg||0))*RUN.dmg;
 const rateMul=()=>(1+0.25*(M.rapid||0))*(P.od>0?2:1)*(1+0.025*P.frenzy*(M.frenzy||0))*(P.focus&&M.absorb?0.5:1)*(P.ultT>0&&SHIP.id==='striker'?3:1);
-const scoreMul=()=>Math.pow(1.5,M.greed||0)*heatMul();
+const scoreMul=()=>Math.pow(1.5,M.greed||0)*heatMul()*ascMul()*(1+0.25*nullTier());

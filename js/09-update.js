@@ -12,7 +12,7 @@ function update(dt){time+=dt;waveT+=dt;shake=Math.max(0,shake-dt*40);if(banner){
  P.x=clamp(P.x,12,W-12);P.y=clamp(P.y,20,H-20);P.mdx=dx;P.mdy=dy;
  for(const k of['inv','dashI','dashCd','od','prism','bubble'])P[k]=Math.max(0,P[k]-dt);tstop=Math.max(0,tstop-dt);
  if(P.frenzyT>0){P.frenzyT-=dt}else P.frenzy=Math.max(0,P.frenzy-dt*8);
- if(M.shield&&!P.shield){P.shieldT+=dt;if(P.shieldT>10-2.5*M.shield){P.shield=1;text(P.x,P.y-30,'SHIELD UP','#4ff3ff')}}
+ if(M.shield&&!P.shield){P.shieldT+=dt;if(P.shieldT>(10-2.5*M.shield)*(ax(9)?1.5:1)){P.shield=1;text(P.x,P.y-30,'SHIELD UP','#4ff3ff')}}
  if(M.capacitor){if(P.focus)P.charge=Math.min(1.6,P.charge+dt);else if(wasFocus){if(P.charge>0.5)nova();P.charge=0}}
  if(P.odMeter>=100){P.odMeter=0;P.od=M.e_reactor?10:5;text(P.x,P.y-30,'OVERDRIVE','#ff3fa4');sfx.power()}
  shoot(dt);ultUpdate(dt);hazUpdate(dt);
@@ -67,6 +67,7 @@ function update(dt){time+=dt;waveT+=dt;shake=Math.max(0,shake-dt*40);if(banner){
   if(b.drag&&f){const k=Math.pow(b.drag,dt*60);b.vx*=k;b.vy*=k}
   b.x+=b.vx*dt*f;b.y+=b.vy*dt*f;
   if(b.burst!=null){b.burst-=dt*f;if(b.burst<=0){b.dead=1;for(let i=0;i<b.bn;i++)eb(b.x,b.y,i*TAU/b.bn+R(),130,{col:b.col,r:4});continue}}
+  if(cr('rebound')&&!b.rb&&(b.x<0||b.x>W)){b.rb=1;b.vx*=-1;b.x=clamp(b.x,0,W)}
   if(b.x<-30||b.x>W+30||b.y<-40||b.y>H+30){b.dead=1;continue}
   if(ar&&d2<ar2){b.dead=1;P.eaten++;if(M.e_dark)pb(P.x,P.y-6,rnd(-0.6,0.6),520,1.3*dmgMul(),{home:4,split:0,pierce:0,bounce:0,r:3,col:'#c56bff',life:2});if(P.eaten>=60){P.eaten=0;if(P.bombs<P.maxBombs){P.bombs++;text(P.x,P.y-30,'+1 BOMB','#ff8a4a')}else score+=2000}continue}
   const hr=b.r*0.7+3;if(d2<hr*hr){b.dead=1;playerHit();continue}
