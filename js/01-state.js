@@ -9,7 +9,8 @@ const SHIPS=[
  {id:'phantom',n:'Phantom',c:'#c56bff',d:'Fast, fragile, starts with Phase Drive. Every graze recharges your dash.',hp:2,bombs:2,spd:385,mode:'pulse',start:{dash:1},graze:1,shape:'phantom'},
  {id:'wrecker',n:'Wrecker',c:'#ff8a4a',d:'Scattergun plus Volatile Cores. Lives at point-blank range.',hp:3,bombs:2,spd:320,mode:'scatter',start:{volatile:1},shape:'wrecker'},
  {id:'hive',n:'Hive',c:'#ffd84a',d:'No main gun: 3 Satellites and Swarm Pods do the work. Draft a weapon later to add one.',hp:3,bombs:3,spd:320,mode:'drone',start:{orbit:3,missile:2},shape:'hive',lock:'w10'},
- {id:'revenant',n:'Revenant',c:'#ff5f5f',d:'2 hull, but starts with Phoenix Core and Leech Protocol, and hits 25% harder.',hp:2,bombs:2,spd:340,mode:'pulse',start:{phoenix:1,vamp:1},dmg:1.25,shape:'revenant',lock:'flawless'}];
+ {id:'revenant',n:'Revenant',c:'#ff5f5f',d:'2 hull, but starts with Phoenix Core and Leech Protocol, and hits 25% harder.',hp:2,bombs:2,spd:340,mode:'pulse',start:{phoenix:1,vamp:1},dmg:1.25,shape:'revenant',lock:'flawless'},
+ {id:'oracle',n:'Oracle',c:'#9ad7ff',d:'Bends time: launches with the Refractor and Chrono Field. 3 hull.',hp:3,bombs:2,spd:335,mode:'prism',start:{warp:1},shape:'oracle',lock:'orrery'}];
 const meta=Object.assign({shards:0,perks:{},lic:{},ach:{}},store.get('ns_meta',{})||{});for(const k of['perks','lic','ach','seen'])if(!meta[k]||typeof meta[k]!=='object')meta[k]={};
 const saveMeta=()=>store.set('ns_meta',meta),perk=id=>meta.perks[id]||0;
 const PERKS=[
@@ -31,11 +32,12 @@ let heat=store.get('ns_heat',{})||{},gmode=(m=>m==='rush'||m==='daily'?m:'std')(
 let DAILY=null,DRNG=null,WRNG=null;
 function dailyCfg(){const d=new Date(),key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),r=mulberry32((key*2654435761)>>>0),pk=a=>a[(r()*a.length)|0];
  const ship=(r()*5)|0,sh=HEAT.slice();for(let i=sh.length-1;i>0;i--){const j=(r()*(i+1))|0;[sh[i],sh[j]]=[sh[j],sh[i]]}const heatObj={};for(const h of sh.slice(0,2))heatObj[h.id]=1;
- const md=pk(['pulse','laser','scatter','rail','wave','glaive','flak','arc']),pool=UP.filter(u=>!u.mode&&!u.evo&&!u.lic&&!u.req&&!u.ex&&u.r<2),ups=[];
+ const md=pk(['pulse','laser','scatter','rail','wave','glaive','flak','arc','prism']),pool=UP.filter(u=>!u.mode&&!u.evo&&!u.lic&&!u.req&&!u.ex&&u.r<2),ups=[];
  while(ups.length<2){const u=pk(pool);if(!ups.includes(u.id))ups.push(u.id)}return{key,ship,heatObj,mode:md,ups}}
 const curHeat=()=>TRIAL?(TRIAL.heat||{}):gmode==='daily'?(DAILY||(DAILY=dailyCfg())).heatObj:heat;
 const hz=id=>!!curHeat()[id],heatN=()=>HEAT.filter(h=>curHeat()[h.id]).length,heatMul=()=>1+HEAT.reduce((t,h)=>t+(curHeat()[h.id]?h.b:0),0),hullCap=()=>hz('brittle')?2:99;
 const ACH=[
+ {id:'orrery',n:'Clockwork Broken',d:'Defeat the Orrery',r:'Unlocks the Oracle'},
  {id:'alltrials',n:'Trialmaster',d:'Clear every Trial',r:'+400 shards',s:400},
  {id:'master5',n:'Signature Move',d:'Reach Mastery 5 with any ship',r:'+300 shards',s:300},
  {id:'tier3',n:'Null Walker',d:'Reach Null Tier 3 (wave 31)',r:'+300 shards',s:300},
@@ -65,7 +67,7 @@ function grantRandom(n){for(let i=0;i<n;i++){const p=eligible().filter(u=>!u.mod
 let toastT=0;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3400)}
 function ach(id){if(meta.ach[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;meta.ach[id]=1;if(a.s)meta.shards+=a.s;saveMeta();toast('Achievement · '+a.n+' · '+a.r);tone(880,0.25,'triangle',0.08,1760)}
 const shipLocked=s=>!!(s.lock&&!meta.ach[s.lock]);
-const ULTS={striker:{n:'Overload',d:'6 seconds of triple fire rate with piercing shots'},lancer:{n:'Giga Lance',d:'a screen-splitting beam that erases everything in its path'},warden:{n:'Bastion',d:'a dome that erases every bullet that touches it for 6 seconds'},phantom:{n:'Phase Storm',d:'5 untouchable seconds with three shadow ships firing alongside you'},wrecker:{n:'Shockwave',d:'three expanding blast rings that wipe bullets and crush enemies'},hive:{n:'Swarm',d:'30 seeker missiles at once'},revenant:{n:'Reap',d:'every enemy loses a third of its health and you repair 1 hull'}};
+const ULTS={striker:{n:'Overload',d:'6 seconds of triple fire rate with piercing shots'},lancer:{n:'Giga Lance',d:'a screen-splitting beam that erases everything in its path'},warden:{n:'Bastion',d:'a dome that erases every bullet that touches it for 6 seconds'},phantom:{n:'Phase Storm',d:'5 untouchable seconds with three shadow ships firing alongside you'},wrecker:{n:'Shockwave',d:'three expanding blast rings that wipe bullets and crush enemies'},hive:{n:'Swarm',d:'30 seeker missiles at once'},revenant:{n:'Reap',d:'every enemy loses a third of its health and you repair 1 hull'},oracle:{n:'Rewind',d:'jump back 3 seconds: your position, hull, shield and bombs return, and every bullet fired since then vanishes'}};
 let shipSel=clamp(store.get('ns_ship',0)|0,0,SHIPS.length-1),SHIP=SHIPS[shipSel],best=store.get('ns_best',{})||{};
 const SECT=[['#05040f','rgba(120,90,255,.09)'],['#0d0413','rgba(255,63,164,.08)'],['#02100d','rgba(95,255,176,.075)'],['#110904','rgba(255,176,74,.08)']];
 let M={},mode='pulse',P=null,tp=null,vFocus=false,eid=0;
@@ -100,8 +102,8 @@ const CORR=[
 const cr=id=>!!(RUN.corr&&RUN.corr.includes(id)),nullTier=()=>wave>20?Math.floor((wave-21)/5)+1:0;
 // ---- Ship mastery: per-ship XP and five levels of perks ----
 const MXP=[0,150,400,800,1400,2200];
-const ALTC={striker:'#ff8af0',lancer:'#ffe14a',warden:'#ffd84a',phantom:'#6fffd8',wrecker:'#ff3b3b',hive:'#7ab8ff',revenant:'#c56bff'};
-const SIG={striker:'rapid',lancer:'spread',warden:'orbit',phantom:'warp',wrecker:'split',hive:'missile',revenant:'crit'};
+const ALTC={striker:'#ff8af0',lancer:'#ffe14a',warden:'#ffd84a',phantom:'#6fffd8',wrecker:'#ff3b3b',hive:'#7ab8ff',revenant:'#c56bff',oracle:'#ffe14a'};
+const SIG={striker:'rapid',lancer:'spread',warden:'orbit',phantom:'warp',wrecker:'split',hive:'missile',revenant:'crit',oracle:'graze'};
 const MPERK=[null,'Mastery paint','+1 starting reroll','Start at +1 weapon power','Ultimate starts half charged and charges 15% faster','Signature upgrade at the start'];
 for(const k of['mxp','paint','trials','stats'])if(!meta[k]||typeof meta[k]!=='object')meta[k]={};
 let TRIAL=null,trialPrevMode='std';

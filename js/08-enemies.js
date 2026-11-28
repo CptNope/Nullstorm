@@ -2,6 +2,7 @@
 // ---------- enemy behaviour ----------
 const PATS=['spiral','fan','flower','curtain','orbs','sweep'];
 function firePat(e,p){const k=e.k;
+ if(p==='moonfire'){e.fc=0.5;for(const m of E){if(m.type!=='moon'||m.dead||m.par!==e)continue;const a=Math.atan2(m.x-e.x,-(m.y-e.y));for(const o of[-0.25,0,0.25])eb(m.x,m.y,a+o,170,{col:'#9dff7a',r:4})}if(e.exposed)for(let i=0;i<16;i++)eb(e.x,e.y,i*TAU/16+time,130,{col:'#ffd84a',r:5});return}
  if(p==='spiral'){e.fc=0.06;const arms=Math.min(6,3+k);for(let i=0;i<arms;i++)eb(e.x,e.y,e.sa+i*TAU/arms,150,{col:'#ff4fa0'});e.sa+=0.19;if(k>1)for(let i=0;i<arms;i++)eb(e.x,e.y,-e.sa*0.7+i*TAU/arms,110,{col:'#7a7bff',r:3.5})}
  else if(p==='fan'){e.fc=0.42;const a=aim(e.x,e.y),n=7+2*k;for(let i=0;i<n;i++)eb(e.x,e.y,a+(i-(n-1)/2)*0.11,230,{col:'#ffb04a'})}
  else if(p==='flower'){e.fc=0.5;e.fl=(e.fl||0)+1;const n=26+4*k;for(let i=0;i<n;i++)eb(e.x,e.y,i*TAU/n+(e.fl%2)*Math.PI/n,110,{col:'#c56bff',r:5,acc:0.4})}
@@ -21,7 +22,7 @@ function firePat(e,p){const k=e.k;
  else if(p==='petal'){e.fc=0.62;e.sa+=0.21;for(let q=0;q<8;q++)for(let j=0;j<5;j++)eb(e.x,e.y,e.sa+q*TAU/8+(j-2)*0.05,85+j*28,{col:'#ffb04a',r:4})}
  else if(p==='summon'){e.fc=2.6;if(E.length<14){for(const s of[-1,1]){spawn('drone',e.x+s*60,e.y,{vy:170});spawn('shard',e.x+s*30,e.y+20,{a:Math.PI+s*0.6,ft:0})}}const a=aim(e.x,e.y);for(let i=-4;i<=4;i++)eb(e.x,e.y,a+i*0.12,180,{col:'#ffb04a'})}}
 function updBoss(e,dt){e.rot+=dt*(e.p2?1.6:0.8);if(e.y<e.ty){e.y+=90*dt;return}
- if(!e.p2&&e.hp<e.maxhp*0.5){e.p2=1;e.trans=1.6;e.pat=0;e.patT=0;e.fc=1.8;e.r*=1.15;e.col=e.B.col2;for(const b of EB)cancelB(b);shake=20;banner={a:e.name,b:'Second form',t:2,c:e.B.col2};sfx.warn();RINGS.push({x:e.x,y:e.y,r:20,R:420,t:0.8,max:0.8,col:'#ffffff'})}
+ if(!e.p2&&e.hp<e.maxhp*0.5){e.p2=1;e.trans=1.6;e.pat=0;e.patT=0;e.fc=1.8;e.r*=1.15;e.col=e.B.col2;for(const b of EB)cancelB(b);shake=20;banner={a:e.name,b:'Second form',t:2,c:e.B.col2};if(e.B.shape==='orrery')spawnMoons(e,4,0.08);sfx.warn();RINGS.push({x:e.x,y:e.y,r:20,R:420,t:0.8,max:0.8,col:'#ffffff'})}
  if(e.trans>0){e.trans-=dt;e.rot+=dt*6;if(R()<0.5)spark(e.x+rnd(-40,40),e.y+rnd(-40,40),'#ffffff',1);return}
  e.x=W/2+Math.sin(e.t*(e.p2?0.6:0.45))*(e.p2?160:130);
  e.patT+=dt;const pats=e.p2?e.B.pats2:e.B.pats,avail=e.p2?pats.length:Math.min(pats.length,3+e.k);if(e.patT>(e.p2?5.5:7)){e.patT=0;e.pat=(e.pat+1)%avail;e.fc=0.9}
@@ -45,6 +46,9 @@ function updEnemy(e,dt){e.t+=dt;e.flash-=dt;if(e.elite==='regen'&&e.hp<e.maxhp)e
    if(e.sT<=0){e.st='lock';e.sT=0.65;e.tx=clamp(P.x+rnd(-40,40),40,W-40);e.tyy=clamp(P.y-rnd(60,160),60,H*0.6);e.lk=1;e.la=Math.atan2(e.tx-e.x,-(e.tyy-e.y))}}
   else if(e.st==='lock'){if(e.sT<=0){e.st='dash';e.lk=0;e.dd=0}}
   else if(e.st==='dash'){const dx=e.tx-e.x,dy=e.tyy-e.y,d=Math.hypot(dx,dy);if(d<4){e.st='hover';e.sT=1.3;e.ft=0.3}else{const m=Math.min(d,950*dt);e.x+=dx/d*m;e.y+=dy/d*m;e.dd+=m;if(e.dd>28){e.dd=0;eb(e.x,e.y,0,0,{vx:0,vy:0,r:5,col:'#d27bff',burst:0.9,bn:5})}}}}}
+ else if(T==='reflector')updReflector(e,dt);
+ else if(T==='blinker')updBlinker(e,dt);
+ else if(T==='moon')updMoon(e,dt);
  else if(T==='rock'){e.y+=e.vy*dt;e.x+=e.vx*dt;e.rot+=e.spin*dt;if(e.y>H+40)e.gone=1}
  else if(T==='boss')updBoss(e,dt);
  if(!e.dead&&!e.gone&&e.y>0){const dx=e.x-P.x,dy=e.y-P.y,rr=e.r*0.7+4;if(dx*dx+dy*dy<rr*rr){playerHit();if(!e.boss)hurt(e,12)}}}
