@@ -50,6 +50,15 @@ gitGraph
 
 ---
 
+## [0.8.3] - 2026-11-28
+
+### Added
+- Search and sharing metadata: the title now reads "Nullstorm: Free Bullet-Hell Roguelite in Your Browser | Jeremy Anderson Tech", with a fuller meta description, Open Graph and Twitter card tags (title, description and the 1200×450 hero image), an author link and `VideoGame` structured data (JSON-LD). The structured data lists the itch.io page, the project page on jeremyanderson.tech and this repository as the same game, and Jeremy Anderson Tech as author and publisher.
+- The title screen and side panel link to jeremyanderson.tech, the project page and the itch.io page, as well as the donate page. On GitHub Pages these are ordinary links, unlike itch.io and GitHub, which mark outbound links nofollow.
+
+### Changed
+- The offline cache version is now `0.8.3`.
+
 ## [0.8.2] - 2026-11-28
 
 ### Added
