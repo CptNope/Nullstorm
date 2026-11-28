@@ -14,6 +14,7 @@ timeline
     0.7.0 : Daily challenge : Seraph : Minibosses : Codex
     0.7.1 : itch.io release : Press kit and store art : Phone landscape layout
     0.8.0 : Installable PWA and offline play : Ascension 1–10 : Null Tiers and corruptions
+    0.8.1 : 0.7.1 merged in : Offline cache refreshed
 ```
 
 ### Content by version
@@ -44,10 +45,16 @@ gitGraph
     commit id: "0.7.1 itch+press kit" tag: "v0.7.1"
     checkout main
     commit id: "0.8.0 pwa+ascension+null" tag: "v0.8.0"
-    merge itch-release id: "merge 0.7.1 into 0.8.0"
+    merge itch-release id: "merge 0.7.1 into 0.8.0" tag: "v0.8.1"
 ```
 
 ---
+
+## [0.8.1] - 2026-11-28
+
+### Changed
+- Merges the 0.7.1 itch.io work (press kit, store art, itch packaging, phone-landscape touch layout) with 0.8.0.
+- The offline cache version is now `0.8.1`, so installed copies pick up the new landscape layout.
 
 ## [0.8.0] - 2026-11-28
 
