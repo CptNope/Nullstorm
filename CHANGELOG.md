@@ -50,6 +50,16 @@ gitGraph
 
 ---
 
+## [0.8.2] - 2026-11-28
+
+### Added
+- Donate links to https://cptnope.itch.io/nullstorm/donate on the title screen and in the side panel. Both open in a new tab.
+- `.github/FUNDING.yml`, so the repository shows a **Sponsor** button that links to the same page.
+- A **Support** section in the README, and the donate link in the Play line and the press kit.
+
+### Changed
+- The offline cache version is now `0.8.2`.
+
 ## [0.8.1] - 2026-11-28
 
 ### Changed

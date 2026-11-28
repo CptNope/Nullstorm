@@ -4,7 +4,7 @@
 
 Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evolutions, each ship has its own ultimate, and Data Shards earned in every run buy permanent unlocks. Nullstorm is plain HTML, CSS and JavaScript on a single `<canvas>`: no build step, no dependencies and no asset files. Even the soundtrack is generated live in the browser.
 
-> **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). The GitHub Pages version installs as an app and plays offline; see [Install and offline play](#install-and-offline-play). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
+> **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome: **[donate](https://cptnope.itch.io/nullstorm/donate)**) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). The GitHub Pages version installs as an app and plays offline; see [Install and offline play](#install-and-offline-play). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
 
 ---
 
@@ -33,6 +33,7 @@ Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evoluti
 - [Saved data](#saved-data)
 - [Testing](#testing)
 - [Deployment](#deployment)
+- [Support](#support)
 - [License](#license)
 - [Changelog](CHANGELOG.md)
 
@@ -791,6 +792,14 @@ Because the scripts share global scope, a test can drive game state directly, fo
 The game is live on GitHub Pages, deployed from `main` at the repository root: https://cptnope.github.io/Nullstorm/. Any push to `main` redeploys it. A `.nojekyll` file tells Pages to serve the files exactly as they are, with no Jekyll build step. Any other static host works too.
 
 The itch.io build is a zip of `index.html`, `css/`, `js/`, `icons/`, `manifest.webmanifest` and `LICENSE`, made by `sh tools/build-itch.sh`. It leaves out `sw.js`, because itch.io serves each upload from its own URL and the offline cache isn't needed there. Without it, the service worker registration fails quietly. Upload settings and store art are in the [press kit](docs/press/README.md).
+
+---
+
+## Support
+
+Nullstorm is free, with no ads and no purchases. If you enjoy it, **[a donation on itch.io](https://cptnope.itch.io/nullstorm/donate)** helps more games get made. The **Sponsor** button at the top of this repository links to the same page, and so do the title screen and the side panel in the game.
+
+Bugs and questions: [open an issue](https://github.com/CptNope/Nullstorm/issues) or email info@jeremyanderson.tech.
 
 ---
 
