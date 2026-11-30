@@ -5,6 +5,8 @@
 Clear a wave, draft an upgrade and rebuild your ship. Upgrades fuse into evolutions, each ship has its own ultimate, and Data Shards earned in every run buy permanent unlocks. Nullstorm is plain HTML, CSS and JavaScript on a single `<canvas>`: no build step, no dependencies and no asset files. Even the soundtrack is generated live in the browser.
 
 > **Play now:** **https://cptnope.itch.io/nullstorm** (itch.io, free with donations welcome: **[donate](https://cptnope.itch.io/nullstorm/donate)**) or **https://cptnope.github.io/Nullstorm/** (GitHub Pages, deployed from `main`). The GitHub Pages version installs as an app and plays offline; see [Install and offline play](#install-and-offline-play). You can also open `index.html` locally; see [Running locally](#running-locally). More about the game: [Nullstorm on jeremyanderson.tech](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/).
+>
+> **Discord:** chat and voice in **#nullstorm** on the [Jeremy Anderson Tech server](https://discord.gg/eXWcYpUf4T), with a voice channel for playing together.
 
 ---
 
